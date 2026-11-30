@@ -58,7 +58,7 @@ button:disabled{opacity:.6}
   <p class="foot">♥</p>
 </div>
 <script>
-const C={"v":"mwv9kx3d","ia":300000,"ib":300000,"sa":"TwEmMti1_gLrV_Pk2iDZlg","sb":"z8WxOjKJpIDCozc2QeTHBw","ci":"lYKIDRAEyBqi_R5p","c":"4ZAjkQ4u2wcYi1X7Nxl4cIF3UAAN","iv":"mfzt0LFkdPpbptXl"};
+const C={"v":"mx3v9w0e","ia":300000,"ib":300000,"sa":"5R2RgOCPSXdMGXXKST6Uug","sb":"qmVpG_yGjkDOqR403c7TDQ","ci":"p_ebWCHySoeOG9pv","c":"7G_7Fs9HtZPNvthDzApzBl0utkrp","iv":"doyIYLjeA1nYCjh1"};
 const AR="٠١٢٣٤٥٦٧٨٩";
 const norm=v=>v.trim().toLowerCase().replace(/[٠-٩]/g,d=>String(AR.indexOf(d))).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\-.\\/_]+/g,"");
 const ub=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
@@ -95,6 +95,7 @@ $("s2").onsubmit=async e=>{
     const data=await payloadP;
     html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},await aes(b),data));
   }catch(x){$("e2").textContent="دي مش كلمة المرور 😂 ٣ كلمات بالإنجليزي وبتقوليهالي كتير ♥";$("b2").disabled=false;$("b2").textContent="افتحي ♥";return}
+  try{const cb=await kdf(key+"|"+norm($("d").value)+"|"+norm($("s").value)+"|"+norm($("l").value),te.encode("fatima-chat-v1"),150000);sessionStorage.setItem("ck",hex(cb))}catch(x){}
   document.open();document.write(html);document.close();
 };
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
