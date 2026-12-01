@@ -29,11 +29,15 @@ button:disabled{opacity:.6}
 .err{color:#b0304a;font-size:14px;min-height:20px;margin:0 0 10px}
 .hide{display:none}
 .foot{margin-top:16px;font-size:12px;color:#a58a8a}
+.rem{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#8a6d6d;margin:0 0 14px;cursor:pointer}
+.rem input{width:20px;height:20px;margin:0;accent-color:#b0304a}
+#splash p{color:#8a6d6d;margin:8px 0 0}
 </style>
 </head>
 <body>
 <div class="card">
   <div class="heart">♥</div>
+  <div id="splash" class="hide"><p>بفتحلك… ♥</p></div>
   <form id="s1">
     <h1>ليكي… وبس</h1>
     <p class="sub">الباب ده مبيتفتحش غير لواحدة… أثبتيلي إنك انتي.</p>
@@ -48,6 +52,7 @@ button:disabled{opacity:.6}
     <h1>برافو ♥</h1>
     <p class="sub">فاضل باب أخير… اكتبي كلمة المرور</p>
     <input id="l" dir="ltr" placeholder="Password…" autocomplete="off" style="text-align:center">
+    <label class="rem"><input type="checkbox" id="rm" checked> افتكريني على الموبايل ده</label>
     <p class="err" id="e2"></p>
     <button id="b2">افتحي ♥</button>
   </form>
@@ -58,7 +63,7 @@ button:disabled{opacity:.6}
   <p class="foot">♥</p>
 </div>
 <script>
-const C={"v":"mx3zxyqz","ia":300000,"ib":300000,"sa":"HlCOYAC2O48cFJ68jbpHFQ","sb":"wk908Rx52wJASDBRzO2N4w","ci":"r7M2o307Ak0palYy","c":"wUlu4rpheYm96YaeSdRAzRhbPfub","iv":"X8N6X7zs7XI4NiYJ"};
+const C={"v":"mx42z4ac","ia":300000,"ib":300000,"sa":"mjkcuegkt2Jx0BdDbXHoRg","sb":"GBSHmG8hOYbYQgmCAcaRsQ","ci":"7Fv-JXe2jJHSvvY6","c":"ZL1PUbNPE_PUmDI8K27w1FGk3Us5","iv":"UvAfIHSdvk3czyMs"};
 const AR="٠١٢٣٤٥٦٧٨٩";
 const norm=v=>v.trim().toLowerCase().replace(/[٠-٩]/g,d=>String(AR.indexOf(d))).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\-.\\/_]+/g,"");
 const ub=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
@@ -89,15 +94,28 @@ $("s1").onsubmit=async e=>{
 };
 $("s2").onsubmit=async e=>{
   e.preventDefault();$("e2").textContent="";$("b2").disabled=true;$("b2").textContent="بفتحلك… ♥";
-  let html;
+  let html,b;
   try{
-    const b=await kdf(hex(bitsA)+"|"+norm($("l").value),ub(C.sb),C.ib);
+    b=await kdf(hex(bitsA)+"|"+norm($("l").value),ub(C.sb),C.ib);
     const data=await payloadP;
     html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},await aes(b),data));
   }catch(x){$("e2").textContent="دي مش كلمة المرور 😂 ٣ كلمات بالإنجليزي وبتقوليهالي كتير ♥";$("b2").disabled=false;$("b2").textContent="افتحي ♥";return}
-  try{const cb=await kdf(key+"|"+norm($("d").value)+"|"+norm($("s").value)+"|"+norm($("l").value),te.encode("fatima-chat-v1"),150000);sessionStorage.setItem("ck",hex(cb))}catch(x){}
+  try{const cb=await kdf(key+"|"+norm($("d").value)+"|"+norm($("s").value)+"|"+norm($("l").value),te.encode("fatima-chat-v1"),150000);sessionStorage.setItem("ck",hex(cb));
+    if($("rm").checked){localStorage.setItem("rk",hex(b));localStorage.setItem("ck2",hex(cb))}else{localStorage.removeItem("rk");localStorage.removeItem("ck2")}}catch(x){}
   document.open();document.write(html);document.close();
 };
+// remembered on this phone: open straight away (like WhatsApp)
+(async()=>{
+  let rk=null;try{rk=localStorage.getItem("rk")}catch(e){}
+  if(!key||!rk)return;
+  $("s1").classList.add("hide");$("splash").classList.remove("hide");
+  try{
+    const raw=Uint8Array.from(rk.match(/../g).map(h=>parseInt(h,16)));
+    const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},await aes(raw),await payloadP));
+    const ck=localStorage.getItem("ck2");if(ck)sessionStorage.setItem("ck",ck);
+    document.open();document.write(html);document.close();
+  }catch(x){try{localStorage.removeItem("rk");localStorage.removeItem("ck2")}catch(e){}$("splash").classList.add("hide");$("s1").classList.remove("hide")}
+})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
