@@ -1782,6 +1782,121 @@ html.v21-hide .num:not(.keep){filter:blur(7px);transition:filter .2s}html.v21-hi
 .think.brain{background:color-mix(in srgb,var(--purple,#AF52DE) 10%,var(--fill4))}
 .msg.bot>.think{align-self:stretch;margin:0 0 6px}
 /* V3CSS-END */
+/* V4CSS-BEGIN */
+.askbar{display:flex;gap:8px;align-items:center;padding-inline:max(var(--gx), env(safe-area-inset-left,0px))}
+.ask-pill{flex:1;min-width:0;height:48px;border:0;border-radius:24px;background:var(--surface);color:var(--muted);font-size:var(--f-body);text-align:start;padding:0 18px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.10);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ask-pill:active,.ask-mic:active{background:var(--press,var(--fill3))}
+.ask-mic{width:48px;height:48px;border:0;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 20px rgba(0,0,0,.12)}.ask-mic svg{width:22px;height:22px}
+.ask-mic[hidden]{display:none}
+html.no-ask .askbar,html.kb-open .askbar{display:none}
+.chat-head [data-act2="gsearch"],.chat-head .avatar{display:none}
+.ch-back{display:inline-flex;align-items:center;border:0;background:none;color:var(--accent);height:44px;min-width:44px;font-size:var(--f-body);gap:4px;margin-inline-start:-6px}
+.ch-back svg{width:22px;height:22px}
+.chat{--nav-h:50px}:root[data-density="compact"] .chat{--nav-h:48px}
+@media (max-width:1023.98px){
+  .askbar{position:fixed;inset-inline:0;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 10px);z-index:29;pointer-events:none}.askbar>*{pointer-events:auto}
+  .views{padding-bottom:calc(var(--tab-h) + 84px + env(safe-area-inset-bottom,0px))}
+  html.no-ask .views{padding-bottom:calc(var(--tab-h) + 32px + env(safe-area-inset-bottom,0px))}
+  .app[data-view="chat"] .tabbar{display:none}
+  .chat{padding-bottom:env(safe-area-inset-bottom,0px)}
+  .ch-back .desk{display:none}
+}
+@media (min-width:1024px){
+  .app{grid-template-columns:auto minmax(0,1fr)}
+  .app.chat-open{grid-template-columns:auto minmax(0,1fr) minmax(360px,420px)}
+  .app .chat{display:none;order:3;border-inline-end:0;border-inline-start:var(--hair) solid var(--line)}
+  .app.chat-open .chat{display:flex}.app .work{order:2}
+  .askbar{padding-block:10px 18px;max-width:760px;width:100%;margin-inline:auto}
+  .app.chat-open .askbar{display:none}
+  .ch-back .mob{display:none}
+  .ltitle{max-width:1080px;width:100%;margin-inline:auto}
+}
+.chat-head .ch-center{font-size:var(--f-head)}.chat-head .ch-center *{font-size:inherit;line-height:1.6;overflow:visible}
+/* الرئيسية */
+.h4{display:flex;flex-direction:column;gap:14px}
+.h4-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (min-width:1024px){ .h4{max-width:640px;margin-inline:auto;width:100%}.h4.two{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px} }
+.h4-card{background:var(--surface);border-radius:16px;padding:16px;display:flex;flex-direction:column;min-width:0}
+.h4-card h2{font-size:var(--f-head);line-height:var(--lh-head);font-weight:600;margin:0}
+.h4-card>h2{margin-bottom:6px}
+.h4-card p{color:var(--muted);font-size:var(--f-sub);line-height:1.6;margin:0 0 10px}
+.h4-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.h4-hero{background:var(--surface);border:0;border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:2px;text-align:start;color:var(--fg);width:100%}
+.h4-hero .k{color:var(--muted);font-size:var(--f-sub)}
+.h4-hero b{font-size:calc(40px*var(--fs,1));line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.h4-hero .s{color:var(--muted);font-size:var(--f-sub);line-height:1.6}
+.n4{display:flex;align-items:center;gap:8px;min-height:60px;position:relative}
+.n4+.n4::before,.h4-card .j4-h+.j4-h::before{content:"";position:absolute;top:0;inset-inline:44px 0;border-top:var(--hair) solid var(--line)}
+.n4-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:none;color:var(--fg);text-align:start;padding:8px 0;min-height:60px}
+.n4-main .p-ava,.n4-main .tile{width:32px;height:32px;flex:none;font-size:14px}
+.n4-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.n4-tx b{font-size:var(--f-body);font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.n4-tx small{color:var(--muted);font-size:var(--f-foot);line-height:1.5}.n4-tx small.late{color:var(--neg)}
+.n4-amt{font-size:var(--f-body);font-weight:600;white-space:nowrap}
+.n4-b{min-width:72px;min-height:36px;height:36px;border-radius:18px;padding:0 14px;background:var(--accent-soft);color:var(--accent);border:0;font-weight:600;font-size:var(--f-sub)}
+.calm{align-items:center;text-align:center;gap:4px;padding:26px 16px}.calm b{font-weight:600}.calm small{color:var(--muted);font-size:var(--f-foot);line-height:1.6}
+.r4-opts{display:flex;flex-wrap:wrap;gap:8px}.r4-opts .btn{flex:1 1 auto}
+.start4 .sug{width:100%;margin-top:8px}
+.q4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.q4.acc{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.q4 button{border:0;border-radius:12px;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px 12px;font-size:var(--f-sub);min-width:0}
+.q4.acc button{background:var(--surface);font-size:var(--f-foot)}
+.q4 button:active{background:var(--press,var(--fill3))}
+.f4-more{display:flex;gap:8px;margin-top:10px}.f4-more .btn{flex:1}
+/* الحركات */
+.j4-g{display:flex;flex-direction:column}.j4-g+.j4-g{margin-top:14px}
+.j4-g h2{font-size:var(--f-foot);color:var(--muted);font-weight:400;padding:0 16px 7px;margin:0}
+.j4-card{background:var(--surface);border-radius:12px;overflow:hidden}
+.w4{border-radius:0}.w4 .je-actions{border-radius:0}
+.je.j4{border:0;border-radius:0;background:var(--surface);box-shadow:none;overflow:visible}
+.w4+.w4 .j4::before{content:"";position:absolute;top:0;inset-inline:60px 0;border-top:var(--hair) solid var(--line)}
+.j4-h{display:flex;align-items:center;gap:12px;min-height:56px;padding:7px 16px;cursor:pointer;width:100%;border:0;background:none;color:var(--fg);text-align:start;position:relative}
+.h4-card .j4-h{padding-inline:0}
+.j4-h:active{background:var(--fill4,transparent)}
+.j4-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--fill3);color:var(--muted)}
+.j4-ic svg{width:17px;height:17px}.j4-ic.in{background:color-mix(in srgb,var(--pos) 14%,transparent);color:var(--pos)}
+.j4-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.j4-tx b{font-size:var(--f-body);font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.j4-tx small{font-size:var(--f-foot);color:var(--muted);line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.j4-amt{font-weight:600;font-size:var(--f-body);white-space:nowrap}.j4-amt.in{color:var(--pos)}
+.j4-more{padding:0 16px 12px;animation:fade4 .2s ease-out}
+.j4.on .j4-tx b,.j4.on .j4-tx small{white-space:normal}
+.j4-note{color:var(--muted);font-size:var(--f-foot);margin:6px 0 0}
+.j4-foot{display:flex;align-items:center;gap:8px;margin-top:10px}.j4-foot .src{flex:1;color:var(--muted);font-size:var(--f-foot);min-width:0}
+@keyframes fade4{from{opacity:0}}
+#jImport,#jExport{display:none}#jTools{width:36px;height:36px}
+.t4{width:100%;font-size:var(--f-sub)}
+/* كارت العملية */
+.slip.c4{padding:16px;position:relative;width:100%;max-width:400px;display:block}
+.c4-x{position:absolute;top:6px;inset-inline-end:6px;width:40px;height:40px;border:0;background:none;color:var(--faint);display:grid;place-items:center;border-radius:50%}.c4-x svg{width:18px;height:18px}
+.c4-k{color:var(--muted);font-size:var(--f-sub);padding-inline-end:36px}
+.c4-amt{display:flex;align-items:baseline;gap:6px;margin-top:2px}.c4-amt .num{font-size:calc(34px*var(--fs,1));font-weight:700;line-height:1.25;letter-spacing:-.02em}.c4-amt small{color:var(--muted);font-size:var(--f-sub)}
+.c4-items{font-size:var(--f-sub);color:var(--muted)}
+.c4-warn{display:flex;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--orange) 13%,transparent);font-size:var(--f-foot);line-height:1.6}.c4-warn svg{width:17px;height:17px;flex:none;color:var(--orange);margin-top:2px}
+.c4-rows{margin-top:10px}
+.c4-rows .row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;border-top:var(--hair) solid var(--line);font-size:var(--f-body)}
+.c4-rows .row b{font-weight:600}.c4-rows .row.pos b{color:var(--pos)}.c4-rows .row.due b{color:var(--orange)}.c4-rows .row.dim{color:var(--muted)}.c4-rows .row.dim b{font-weight:400}
+.c4-date{border:0;background:var(--fill3);border-radius:8px;height:34px;padding:0 10px;color:var(--fg);font:inherit;font-size:var(--f-sub)}
+.c4-acts{display:flex;gap:8px;margin-top:12px}.c4-acts .btn{min-height:44px;flex:1;justify-content:center}.c4-acts .btn.primary{flex:1.6}
+.c4-je{margin-top:4px}.c4-je>summary,.c4-think>summary{cursor:pointer;list-style:none;color:var(--accent);font-size:var(--f-foot);min-height:40px;display:flex;align-items:center;justify-content:center}
+.c4-je summary::-webkit-details-marker{display:none}
+.c4-why{color:var(--muted);font-size:var(--f-foot);line-height:1.7;margin:8px 0 0}
+.c4-think ol{margin:0;padding-inline-start:20px;color:var(--muted);font-size:var(--f-foot);line-height:1.8}
+.slip.s4{display:flex;align-items:center;gap:8px;padding:6px 14px;min-height:56px;width:100%;max-width:400px}
+.s4-main{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--fg);text-align:start;padding:6px 0}
+.s4-ok{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--pos);color:#fff;flex:none}.s4-ok svg{width:15px;height:15px}
+.s4.gone .s4-ok{background:var(--fill2);color:var(--muted)}.s4.gone .s4-tx b{color:var(--muted);font-weight:400}
+.s4-tx{flex:1;min-width:0;display:flex;flex-direction:column}.s4-tx b{font-size:var(--f-body);font-weight:500;line-height:1.4;overflow-wrap:anywhere}.s4-tx small{color:var(--muted);font-size:var(--f-foot);line-height:1.5}
+.all4{margin-top:8px;min-height:44px}
+.s4-btn{width:100%;border:0;text-align:start;color:var(--muted);cursor:pointer}
+/* البداية */
+.r4-pick{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.r4-pick button{display:flex;align-items:center;gap:12px;border:2px solid transparent;border-radius:14px;background:var(--bg);color:var(--fg);padding:12px 14px;text-align:start;min-height:60px}
+.r4-pick button[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.r4-pick b{display:block;font-size:var(--f-body);font-weight:600}.r4-pick small{color:var(--muted);font-size:var(--f-foot);line-height:1.5}
+.tax-note svg{width:15px;height:15px;vertical-align:-3px}
+@media (prefers-reduced-motion:reduce){ .j4-more{animation:none} }
+/* V4CSS-END */
 
 </style>
 
@@ -1800,7 +1915,7 @@ html.v21-hide .num:not(.keep){filter:blur(7px);transition:filter .2s}html.v21-hi
     <button type="button" class="btn ghost sm" id="lockCancel" hidden>إلغاء</button>
   </div>
 </div>
-<div class="app" id="app" data-view="chat">
+<div class="app" id="app" data-view="home">
   <aside class="rail" aria-label="التنقل الرئيسي">
     <div class="brand">
       <div class="logo" aria-hidden="true" data-ic="logo"></div>
@@ -1817,7 +1932,7 @@ html.v21-hide .num:not(.keep){filter:blur(7px);transition:filter .2s}html.v21-hi
 
   <section class="chat" id="chatPane" aria-label="المحادثة">
     <header class="phead navbar gx chat-head" id="chatNav">
-      <span class="ch-side"></span>
+      <span class="ch-side"><button type="button" class="ch-back" id="chBack" aria-label="رجوع"><span class="mob" data-ic="back"></span><span class="desk" data-ic="x"></span></button></span>
       <button type="button" class="ch-center" id="chatWho" aria-label="الملف الشخصي للنشاط"><span class="avatar" data-avatar></span><span class="ch-name"><span id="mobBiz">دفتر</span><span data-ic="chevsm"></span></span></button>
       <span class="ch-side end"><button class="pill install-btn mob-only" type="button" data-install hidden><span data-ic="download"></span><span>ثبّت</span></button><span class="pill desk-only" data-net data-eng="local"><span class="dot"></span><span data-net-txt>بيجهّز الوضع بدون نت</span></span></span>
     </header>
@@ -1865,15 +1980,18 @@ html.v21-hide .num:not(.keep){filter:blur(7px);transition:filter .2s}html.v21-hi
         <label class="field"><span>من</span><input type="date" class="inp" id="cFrom"></label>
         <label class="field"><span>إلى</span><input type="date" class="inp" id="cTo"></label>
       </div>
+      <section class="view" id="v-home" aria-labelledby="wTitle"><div id="homeBody" class="h4"></div></section>
+      <section class="view" id="v-more" aria-labelledby="wTitle"><div id="moreBody" class="v2-body"></div></section>
+      <section class="view" id="v-files" aria-labelledby="wTitle"><div id="filesBody" class="v2-body"></div></section>
       <section class="view" id="v-journal" aria-labelledby="wTitle">
-        <div class="search-row" id="jSearchRow"><label class="search"><span data-ic="search"></span><span class="sr">بحث</span><input type="search" id="jSearch" placeholder="بحث في القيود"></label><button type="button" class="search-cancel" id="jCancel">إلغاء</button></div>
+        <div class="search-row" id="jSearchRow"><label class="search"><span data-ic="search"></span><span class="sr">بحث</span><input type="search" id="jSearch" placeholder="اسم أو مبلغ أو حساب"></label><button type="button" class="search-cancel" id="jCancel">إلغاء</button></div>
         <div class="chips" role="group" aria-label="تصفية القيود" id="jFilters">
             <button type="button" class="chip" data-f="all" aria-pressed="true">الكل</button>
             <button type="button" class="chip" data-f="revenue" aria-pressed="false">الإيرادات</button>
             <button type="button" class="chip" data-f="expense" aria-pressed="false">المصروفات</button>
             <button type="button" class="chip" data-f="cash" aria-pressed="false">النقدية</button>
           </div>
-        <div class="toolbar"><span class="jcount" id="jCount"></span><span style="flex:1"></span><button type="button" class="btn sm plain" id="jImport" aria-label="استيراد من Excel"><span data-ic="upload"></span>استيراد</button><button type="button" class="btn sm plain" id="jExport" aria-label="تصدير Excel"><span data-ic="download"></span>تصدير</button></div>
+        <div class="toolbar"><span class="jcount" id="jCount"></span><span style="flex:1"></span><button type="button" class="btn ghost icon" id="jTools" aria-label="خيارات الحركات"><span data-ic="more"></span></button><button type="button" class="btn sm plain" id="jImport" aria-label="استيراد من Excel"><span data-ic="upload"></span>استيراد</button><button type="button" class="btn sm plain" id="jExport" aria-label="تصدير Excel"><span data-ic="download"></span>تصدير</button></div>
         <div class="jlist" id="jList"></div>
       </section>
 
@@ -1910,6 +2028,7 @@ html.v21-hide .num:not(.keep){filter:blur(7px);transition:filter .2s}html.v21-hi
       <section class="view" id="v-tax" aria-labelledby="wTitle"><div id="taxBody" class="v2-body"></div></section>
       <section class="view" id="v-prefs" aria-labelledby="wTitle"><div class="set-root" id="setRoot"></div></section>
     </div>
+    <div class="askbar" id="askbar"><button type="button" class="ask-pill" id="askOpen"><span id="askTxt">اكتب أو قول أي حاجة…</span></button><button type="button" class="ask-mic" id="askMic" aria-label="سجّل بصوتك" hidden><span data-ic="mic"></span></button></div>
   </main>
 
   <nav class="tabbar gx" role="tablist" aria-label="أقسام دفتر" id="tabbar"></nav>
@@ -1925,9 +2044,9 @@ html.v21-hide .num:not(.keep){filter:blur(7px);transition:filter .2s}html.v21-hi
       <div class="wn-icon" aria-hidden="true" data-ic="logo"></div>
       <h1 id="wnTitle">مرحباً بيك في دفتر</h1>
       <div class="wn-rows">
-        <div class="wn-row"><span data-ic="chat"></span><div><b>احكي بالعامية</b><p>اكتب أو اتكلم زي ما بتحكي: «بعت بضاعة بخمستلاف نصها كاش». دفتر بيفهم الأرقام بالكلام والتواريخ وأكتر من عملية في رسالة.</p></div></div>
-        <div class="wn-row"><span data-ic="scale"></span><div><b>قيد متوازن وشرح ليه</b><p>كل عملية بتتحوّل لقيد مدين ودائن متوازن تراجعه وتحفظه، ولو ناقص حاجة بيسألك بزرار واحد.</p></div></div>
-        <div class="wn-row"><span data-ic="analytics"></span><div><b>قوائمك جاهزة على طول</b><p>قائمة الدخل والمركز المالي والتدفقات النقدية والتحليلات بتتحدّث لوحدها، وبتشتغل من غير نت.</p></div></div>
+        <div class="wn-row"><span data-ic="chat"></span><div><b>احكي بالعامية</b><p>اكتب أو اتكلم: «بعت بضاعة بخمستلاف نصها كاش»، ودفتر يسجّلها مظبوط.</p></div></div>
+        <div class="wn-row"><span data-ic="scale"></span><div><b>يا إما صح، يا إما يسأل</b><p>لو ناقص حاجة أو مش متأكد، بيسألك قبل ما يحفظ.</p></div></div>
+        <div class="wn-row"><span data-ic="analytics"></span><div><b>يفكّرك باللي محتاج منك</b><p>شيك هيستحق، زبون متأخر، إيجار ميعاده جه. والقوائم بتجهز لوحدها، ومن غير نت.</p></div></div>
       </div>
     </div></div>
     <div class="wn-foot"><p class="wn-note"><span data-ic="lock"></span><span>بياناتك بتفضل على جهازك. مفيش حسابات ولا سيرفرات.</span></p><button type="button" class="btn primary lg" id="onbNext">متابعة</button></div>
@@ -1935,9 +2054,14 @@ html.v21-hide .num:not(.keep){filter:blur(7px);transition:filter .2s}html.v21-hi
   <section class="wn setup" id="wn2" hidden aria-labelledby="wnTitle2">
     <button type="button" class="wn-back" id="wnBack"><span data-ic="back"></span><span>رجوع</span></button>
     <div class="wn-scroll"><div class="wn-in">
-      <h1 id="wnTitle2">جهّز دفترك</h1>
+      <h1 id="wnTitle2">بتستخدم دفتر كـ إيه؟</h1>
       <p class="wn-sub">تقدر تغيّر أي حاجة بعدين من الإعدادات.</p>
       <form class="onb-form" id="onbForm" autocomplete="off">
+        <div class="r4-pick" role="radiogroup" aria-label="بتستخدم دفتر كـ">
+          <button type="button" role="radio" aria-checked="true" data-orole="owner"><span><b>صاحب الشغل</b><small>الدرج فيه كام، ومين عليه فلوس، وإيه اللي مستنيك</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-orole="accountant"><span><b>محاسب</b><small>القيود والميزان والقوائم قدامك على طول</small></span></button>
+          <button type="button" role="radio" aria-checked="false" data-orole="secretary"><span><b>سكرتارية</b><small>فواتير وخطابات ومواعيد، من غير مدين ودائن</small></span></button>
+        </div>
         <div class="list noicons">
           <label class="set-row" for="oBiz"><span class="lbl">اسم النشاط</span><input class="row-inp" id="oBiz" maxlength="60" placeholder="محل النور"></label>
           <label class="set-row" for="oOwner"><span class="lbl">اسم المالك</span><input class="row-inp" id="oOwner" maxlength="60" placeholder="اختياري"></label>
@@ -2291,7 +2415,7 @@ function normalize(raw, opts = {}) {
     party: raw.party ? clean(raw.party).slice(0, 60) : undefined,
     due: validDate(raw.due) ? raw.due : undefined,
     items: Array.isArray(raw.items) && raw.items.length ? raw.items.filter(x => x && x.id && +x.q).map(x => ({ id: String(x.id), q: +x.q, c: +x.c || 0, p: +x.p || 0 })) : undefined,
-    kind: raw.kind ? String(raw.kind).slice(0, 20) : undefined,
+    kind: raw.kind ? String(raw.kind).slice(0, 20) : undefined, settles: raw.settles ? String(raw.settles).slice(0, 40) : undefined,
     lines: [],
   };
   let lines = (Array.isArray(raw.lines) ? raw.lines : []).map(l => {
@@ -3456,7 +3580,7 @@ function saveProposal(m, pi, auto) {
   for (const r of S.rules) if (r.kw && ruleRe(r.kw).test(fold(p.src || '')) && finals.includes(r.account)) r.hits = (r.hits || 0) + 1;
   save(); refreshAll(); celebrate(m, pi);
   const nextSave = msgsEl.querySelector('.slip:not(.saved):not(.dismissed) [data-act="save"]:not([disabled])'); if (nextSave && document.activeElement === document.body) nextSave.focus({ preventScroll: true });
-  toast(learned ? `اتسجّل ${e.id} · واتعلمت إن «${learned.kw}» تبع ${learned.account}` : (auto ? `اتحفظ تلقائي ${e.id}` : `اتسجّل القيد ${e.id}`), { ms: learned ? 5200 : 3200, title: learned ? 'اتعلمت حاجة جديدة' : 'القيد اتسجّل' });
+  if (learned || !msgsEl.offsetParent) toast(learned ? `اتسجّل ${e.id} · واتعلمت إن «${learned.kw}» تبع ${learned.account}` : (auto ? `اتحفظ تلقائي ${e.id}` : `اتسجّل القيد ${e.id}`), { ms: learned ? 5200 : 3200, title: learned ? 'اتعلمت حاجة جديدة' : 'القيد اتسجّل' });
 }
 
 /* conversation */
@@ -3511,7 +3635,7 @@ function respond(text, extraCtx) {
   }
   if (r.unknown.length && !r.entries.length && !r.questions.length && (NOT_TXN.test(fold(src)) || CORRECTION.test(fold(src)))) {
     const isFix = CORRECTION.test(fold(src));
-    out.push(pushBot({ kind: 'info', text: isFix ? 'شكلك بتصحّح رقم. اكتب العملية من الأول بالرقم الصح، ولو القيد اتحفظ قبل كده عدّله من «الدفتر» (اسحبه يمين أو دوس عليه مطوّل).' : 'دي مش عملية هسجّلها. بسجّل اللي حصل فعلاً بس (بعت، اشتريت، دفعت، قبضت). الأرصدة والأرقام هتلاقيها في «التحليلات» و«القوائم»، ولما العملية تحصل اكتبهالي.' }));
+    out.push(pushBot({ kind: 'info', text: isFix ? 'شكلك بتصحّح رقم. اكتب العملية من الأول بالرقم الصح، ولو اتحفظت قبل كده دوس «تراجع» جنبها، أو عدّلها من «الحركات».' : 'دي مش عملية هسجّلها. بسجّل اللي حصل فعلاً بس (بعت، اشتريت، دفعت، قبضت). الأرقام والقوائم هتلاقيها في «المزيد»، ولما العملية تحصل اكتبهالي.' }));
   } else if (r.unknown.length) {
     const msg = r.entries.length || r.questions.length ? `الجزء ده مفهمتهوش: «${r.unknown.join('» و«')}». اكتبه بشكل تاني لو هو عملية.` : 'مفهمتش دي عملية إيه. جرّب تكتب الفعل والمبلغ وطريقة الدفع، زي الأمثلة دي:';
     out.push(pushBot({ kind: 'info', text: msg, chips: r.entries.length ? [] : SUGS.slice(0, 3), qOpen: !r.entries.length && !r.questions.length }));
@@ -4045,11 +4169,12 @@ $('#jsonInput').addEventListener('change', async e => {
   const oldFile = !Array.isArray(d.items);
   const extra = oldFile ? { items: S.items, docs: S.docs, parties: S.parties, counts: S.counts } : { items: d.items, docs: d.docs, parties: d.parties, counts: d.counts };
   confirmDialog('استرجاع نسخة', `هيتم استبدال البيانات الحالية (${S.entries.length} قيد) بـ ${d.entries.length} قيد من النسخة بتاريخ ${d.exportedAt ? fmtDate(ymd(new Date(d.exportedAt))) : 'غير معروف'}.${oldFile ? ' النسخة دي قديمة ومفيهاش الأصناف والملفات وبيانات الزباين، فاللي على جهازك منهم هيفضل زي ما هو.' : ''}`, 'استرجع', () => {
+    const before4 = JSON.stringify(S); takeSnap('restore');
     const n = hydrate({ ...defaults(), settings: { ...S.settings, ...(d.settings || {}), onboarded: true, lock: S.settings.lock }, accounts: d.accounts || {}, rules: d.rules || [], messages: Array.isArray(d.messages) ? d.messages : [], seq: d.seq || 0, entries: [], lastBackup: Date.now(), ui: S.ui, ...extra });
     S = n; invalidate();
     S.entries = d.entries.filter(x => x && Array.isArray(x.lines)).map((x, i) => { const e = normalize(x, { source: x.source || 'import' }); e.id = x.id || 'JE-' + pad(i + 1, 4); e.seq = x.seq || i + 1; e.createdAt = x.createdAt || Date.now(); delete e.ok; delete e.diff; delete e.total; return e; });
     S.seq = Math.max(S.seq, ...S.entries.map(e => e.seq || 0), 0);
-    invalidate(); save(true); applyPrefs(); applyTheme(); renderChat(); refreshAll(); toast(`اترجّع ${S.entries.length} قيد`);
+    invalidate(); save(true); applyPrefs(); applyTheme(); renderChat(); buildNav(); syncNav(); refreshAll(); offerUndo(before4, `اترجّع ${S.entries.length} قيد`);
   });
 });
 function checkBackupReminder() {
@@ -4202,8 +4327,8 @@ async function boot() {
   checkBackupReminder();
   renderChat(); refreshAll();
   const h = (location.hash || '').slice(1);
-  const start = VIEWS.some(v => v.id === h) ? h : isDesk() ? (S.ui.wview || 'analytics') : 'chat';
-  if (isDesk() && start === 'chat') setView(S.ui.wview || 'analytics', { noHash: true }); else setView(start, { noHash: !h });
+  const start = VIEWS.some(v => v.id === h) ? h : startView4();
+  if (isDesk() && start === 'chat') { setView('home', { noHash: true }); openSide(true, false); } else setView(start, { noHash: !h });
   if (h === 'chat' || h === 'new') setTimeout(() => input.focus(), 100);
   if (!S.settings.onboarded) showOnboarding();
   setupPWA();
@@ -4215,7 +4340,7 @@ async function boot() {
 /* =========================================================
    v1.1 — native feel: motion, sheets, navigation, settings, lock
    ========================================================= */
-const APP_VERSION = '3.0.1';
+const APP_VERSION = '4.0.0';
 const T0 = performance.now();
 Object.assign(P, {
   chev: '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
@@ -4732,7 +4857,7 @@ setRoot.addEventListener('click', async e => {
     logo: () => $('#logoInput').click(),
     logoRemove: () => { S.settings.logo = ''; save(); paintAvatars(); renderPrefs(); },
     backup: backupDialog, restore: () => $('#jsonInput').click(), excel: exportExcel, import: () => $('#xlsInput').click(), report: reportDialog,
-    sample: () => confirmDialog('تحميل البيانات التجريبية', S.entries.length ? `هيتم استبدال الـ ${S.entries.length} قيد الحاليين ببيانات محل تجريبي (شهر ونص). خد نسخة احتياطية الأول لو محتاجهم.` : 'هيتم تحميل شهر ونص من العمليات لمحل أدوات منزلية وهمي عشان تشوف دفتر شغال.', 'حمّل البيانات', () => { loadSample(); renderPrefs(); toast('البيانات التجريبية اتحمّلت', { icon: 'spark' }); }),
+    sample: () => confirmDialog('تحميل البيانات التجريبية', S.entries.length ? `هيتم استبدال الـ ${S.entries.length} قيد الحاليين ببيانات محل تجريبي (شهر ونص). خد نسخة احتياطية الأول لو محتاجهم.` : 'هيتم تحميل شهر ونص من العمليات لمحل أدوات منزلية وهمي عشان تشوف دفتر شغال.', 'حمّل البيانات', async () => { await takeSnap('sample'); loadSample(); renderPrefs(); toast('البيانات التجريبية اتحمّلت', { icon: 'spark' }); }),
     resetAll: resetDialog, clearChat: () => confirmDialog('مسح المحادثة', 'كل الرسايل هتتمسح. القيود المحفوظة في الدفتر هتفضل زي ما هي.', 'امسح المحادثة', () => { S.messages = []; S.pendingQ = null; save(); renderChat(); toast('المحادثة اتمسحت', { icon: 'trash' }); }, true),
     changelog: changelogSheet, privacy: privacySheet, addAcc: addAccountSheet,
     pushTest: () => pushTest(), iosInstall: () => iosSheet(),
@@ -4832,9 +4957,9 @@ function addAccountSheet() {
     } });
 }
 function resetDialog() {
-  openDialog({ title: 'مسح كل البيانات', body: `<div class="typed-confirm"><p style="font-size:var(--t-sm)">هيتمسح كل القيود والمحادثات والقواعد والإعدادات من الجهاز ده. مفيش رجوع إلا لو عندك نسخة احتياطية.</p><label class="field"><span>اكتب «مسح» للتأكيد</span><input class="inp" id="rsIn" autocomplete="off"></label></div>`,
+  openDialog({ title: 'مسح كل البيانات', body: `<div class="typed-confirm"><p style="font-size:var(--t-sm)">هيتمسح كل القيود والمحادثات والقواعد والإعدادات من الجهاز ده. تقدر تتراجع لحد ما تقفل التطبيق بس، وبعدها مفيش رجوع إلا من نسخة احتياطية عندك.</p><label class="field"><span>اكتب «مسح» للتأكيد</span><input class="inp" id="rsIn" autocomplete="off"></label></div>`,
     foot: `<button type="button" class="btn" data-close>إلغاء</button><button type="button" class="btn danger solid" id="rsOk" disabled>امسح كل حاجة</button>`,
-    onMount: d => { const i = $('#rsIn', d), b = $('#rsOk', d); setTimeout(() => i.focus(), 120); i.addEventListener('input', () => { b.disabled = fold(i.value.trim()) !== fold('مسح'); }); b.onclick = () => { d.close(); S = defaults(); S.settings = { ...S.settings, ...DEF_SETTINGS }; setStack = ['root']; invalidate(); save(true); applyPrefs(); applyTheme(); renderChat(); refreshAll(); showOnboarding(); }; } });
+    onMount: d => { const i = $('#rsIn', d), b = $('#rsOk', d); setTimeout(() => i.focus(), 120); i.addEventListener('input', () => { b.disabled = fold(i.value.trim()) !== fold('مسح'); }); b.onclick = () => { const before4 = JSON.stringify(S); d.close(); S = defaults(); afterWipe(before4); S.settings = { ...S.settings, ...DEF_SETTINGS }; setStack = ['root']; invalidate(); save(true); applyPrefs(); applyTheme(); renderChat(); refreshAll(); showOnboarding(); }; } });
 }
 function changelogSheet() {
   openDialog({ title: 'الجديد في الإصدار', body: `<div class="changelog"><div><h3>الإصدار 3.0.1</h3><ul><li><b>النسخة الاحتياطية بقت كاملة:</b> كانت بتحفظ القيود والإعدادات بس. دلوقتي بتحفظ كمان الأصناف والجرد وملفات الورشة وبيانات الزباين. خد نسخة جديدة النهارده بدل القديمة.</li></ul></div><div><h3>الإصدار 3.0.0 · عقل دفتر 🧠</h3><ul><li><b>شبكة عصبية على موبايلك:</b> اتدرّبت على 25 مليون جملة بصيغ وأخطاء إملائية وكلام مختلف، وشغّالة من غير نت. لما تكتب جملة جديدة على دفتر بيفهمها، ولما مايبقاش متأكد بيسألك «قصدك إيه؟» باختيارات.</li><li><b>رأي تاني:</b> لو القواعد فهمت حاجة والشبكة شايفة حاجة تانية خالص، دفتر بينبّهك قبل الحفظ.</li><li><b>بيصحّح الإملاء والفرانكو:</b> «الايجاار»، «كااش»، «b3t bda3a b 1500 cash» بقوا مفهومين، وبيقولك صحّح إيه.</li><li><b>فاكر المحادثة:</b> «خليها كاش»، «وكمان 700»، «كرّر»، «امسح آخر واحدة».</li><li><b>اسأله عن فلوسك:</b> «كسبت كام الشهر ده؟»، «مين عليه فلوس؟»، «الدرج فيه كام؟»، «مصاريفي فين؟»، «الشهر ده أحسن من اللي فات؟»، «محمد عليه كام؟».</li><li><b>«فكّرت كده»:</b> فوق كل قيد تقدر تفتح الخطوات اللي وصّلته للقيد.</li><li><b>بيفتكر عاداتك:</b> لما تنسى المبلغ، بيقترح المبالغ اللي بتدفعها عادة في نفس البند.</li><li>تقدر تقفل الشبكة أو «فكّرت كده» من الإعدادات ← القيود والفترات.</li></ul></div><div><h3>الإصدار 2.2.0</h3><ul><li><b>فهم أقوى للأرقام بالكلام:</b> «خمسة وعشرين ألف»، «واحد وتلاتين ألف وخمسمية»، «ستة وتلاتين ألف وميتين وخمسين» بقت تتقري صح.</li><li><b>اختبار المليون:</b> منطق دفتر اتجرّب على مليون و200 ألف جملة متولّدة بصيغ وأرقام وأسماء مختلفة ونجح فيها كلها، غير 1670 جملة مكتوبة باليد.</li><li>بيفرّق بين «مية» الميّه و«مية» الرقم، وبيفهم «19 ألف مرتبات و6 آلاف إيجار» كعمليتين.</li><li>جمل جديدة: «سلّفت العامل»، «رديت للزبون»، «المورد نزّل بضاعة»، «جددت الرخصة»، «البنك اتخصم منه»، «على دفعتين»، و«ج.م».</li></ul></div><div><h3>الإصدار 2.1.0</h3><ul><li><b>أنعم وأسرع:</b> حركة واحدة بنعومة الآيفون في كل البرنامج، الزراير بتستجيب للضغطة، رجوع بالسحب من طرف الشاشة، وإشعارات صغيرة ما بتغطّيش العناوين.</li><li><b>الأوامر السريعة «/»:</b> اكتب «/» في المحادثة وتطلعلك كل الأوامر: /فاتورة، /تذكير، /قفلة، /خزنة، /جرد، /بحث، /ورشة…</li><li><b>دليل الاستخدام:</b> في الإعدادات، بصور من جوه البرنامج وخطوات وأمثلة تجرّبها بدوسة.</li><li><b>قفلة اليوم:</b> بعت كام، كسبت كام، صرفت كام، وفي الدرج كام، وتبعتها على واتساب.</li><li><b>بحث شامل:</b> زباين، أصناف، قيود، مبالغ، وملفات من خانة واحدة.</li><li><b>إعدادات أكتر:</b> بحث جوه الإعدادات، حسابات دفع (فودافون كاش وغيرها)، قفل الفترات، ترقيم القيود، الحفظ التلقائي الذكي، الشاشة الرئيسية، إخفاء الأرقام، لون الفواتير والإيصال الحراري 80 مم.</li><li><b>فهم أذكى:</b> أكتر من صنف في جملة، «أم حسن» و«الحاج سيد»، «محمد مين؟» لما فيه اسمين شبه بعض، مواعيد زي «الخميس» و«أول الشهر»، وتنبيه لو العملية متكررة أو المبلغ غريب أو الدرج هيبقى بالسالب. اختبار ثابت على 1610 جملة كلهم صح.</li><li><b>الورشة:</b> إيصال حراري، كشف حساب مورد، وتعديل الملف قبل ما يطلع.</li><li>اختصارات من أيقونة البرنامج: قيد جديد، النوتة، الورشة، التحليلات.</li></ul></div><div><h3>الإصدار 2.0.0</h3><ul><li><b>النوتة الذكية:</b> حساب لكل زبون ومورد، «فلوسك برا» في رقم واحد، عمر الدين، وتذكير مؤدب على واتساب بدوسة.</li><li><b>وضع الزبون:</b> شاشة نضيفة فيها حساب الزبون بس، تفرّجه عليها أو تبعتها صورة.</li><li><b>المخزون:</b> أصناف بتكلفتها، «بعت 3 كراتين زيت» بتخصم الكمية وتطلّع التكلفة لوحدها (متوسط أو FIFO)، جرد للمخزون وجرد للخزنة بالفئات.</li><li><b>الورشة:</b> مساحة ملفات منفصلة، تطلب بالكلام «اعملي كشف حساب لمحمد PDF» أو من القوالب: فواتير، عروض أسعار، إيصالات، تقارير، خطابات، عقود، وتطلع PDF وWord وExcel وتتحفظ في مكتبة.</li><li><b>بوصلة السيولة:</b> رصيدك المتوقع يوم بيوم لحد شهر قدام، وتحذير لو هتتزنق.</li><li><b>الضرايب:</b> ضريبة النظام المبسط المتوقعة وإقرار القيمة المضافة الشهري.</li><li><b>شنطة المحاسب:</b> كل التقارير في Excel وPDF مرة واحدة.</li><li>منطق الفهم اتختبر على 1239 جملة ونجح فيهم كلهم، ولما يكون مش متأكد بيسأل.</li><li>إعدادات جديدة: بيانات المحل والفواتير وإنستاباي، النوتة، المخزون، الضرايب، السيولة.</li></ul></div><div><h3>الإصدار 1.4.0</h3><ul><li>منطق أقوى بكتير: اتختبر على 484 جملة حقيقية بالعامية والفصحى ونجح فيها كلها.</li><li>بيفهم الكمية في السعر («3 كراتين الكرتونة بـ 600» = 1,800)، وأكتر من مصروف في جملة واحدة («إيجار 4000 وكهربا 600 كله كاش»)، ونص كاش ونص آجل.</li><li>بيفرّق بين الصيانة والنقل والكهربا، وعمولات وفوايد البنك، والشريك اللي داخل أو ساحب، والعميل اللي سدّد («العميل سدد 2500»).</li><li>مبيسجّلش الأسئلة والكلام عن المستقبل («هدفع بكرة») أو التصحيح كعمليات.</li><li>لو فيه رقم في كلامك ما دخلش في القيد، دفتر بيحذّرك ومبيحفظش لوحده حتى لو الحفظ التلقائي شغال.</li></ul></div><div><h3>الإصدار 1.3.0</h3><ul><li>إشعارات على الموبايل: تحديثات وتذكيرات بتوصلك حتى والتطبيق مقفول، على أندرويد والآيفون (iOS 16.4 أو أحدث، من التطبيق المتثبّت على الشاشة الرئيسية).</li><li>تقدر تشغّلها أو تقفلها من الإعدادات ← التذكيرات.</li></ul></div><div><h3>الإصدار 1.2.0</h3><ul><li>شكل iOS الرسمي بالكامل: خط النظام (SF Arabic على الآيفون)، ألوان النظام في الوضع الفاتح والداكن، وأحجام النصوص زي الآيفون.</li><li>شريط تبويب وأشرطة تنقّل شفافة، وأيقونات بتتملي لما تختارها.</li><li>محادثة زي «الرسائل»، وبطاقة القيد بقت زي إيصال Apple Pay.</li><li>تنبيهات وقوايم إجراءات وقايمة سياق زي الآيفون بالظبط، وشاشة ترحيب زي «الجديد».</li><li>أيقونة تطبيق جديدة.</li></ul></div><div><h3>الإصدار 1.1.0</h3><ul>
@@ -4949,7 +5074,7 @@ function wnStep(i) {
   const a = $('#wn1'), b = $('#wn2'); a.hidden = i !== 0; b.hidden = i !== 1;
   const cur_ = i ? b : a; cur_.classList.remove('on');
   if (motionOK()) { void cur_.offsetWidth; cur_.classList.add('on'); if (i === 1 && cur_.animate) cur_.animate([{ transform: 'translateX(-28px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' }); }
-  if (i === 1) setTimeout(() => $('#oBiz').focus({ preventScroll: true }), motionOK() ? 380 : 0);
+  if (i === 1 && isDesk()) setTimeout(() => $('#oBiz').focus({ preventScroll: true }), motionOK() ? 380 : 0);
 }
 $('#onbNext').addEventListener('click', () => { haptic('tick'); wnStep(1); });
 $('#wnBack').addEventListener('click', () => wnStep(0));
@@ -6950,12 +7075,12 @@ function globalSearch(q0 = '') {
 /* ---------- slash commands in the chat ---------- */
 const SLASH = [
   ['فاتورة', 'blue', 'receipt', 'اعمل فاتورة لعميل', () => tplForm('invoice', {})], ['كشف', 'indigo', 'doc', 'كشف حساب زبون أو مورد', () => wsQuick('statement', {})],
-  ['تذكير', 'green', 'wa', 'فكّر زبون متأخر على واتساب', () => remindPicker()], ['نوتة', 'green', 'users', 'الزباين والموردين', () => setView('book')],
+  ['تذكير', 'green', 'wa', 'فكّر زبون متأخر على واتساب', () => remindPicker()], ['ناس', 'green', 'users', 'الزباين والموردين', () => setView('book')],
   ['قفلة', 'indigo', 'moon', 'ملخص النهارده', () => dayCloseSheet()], ['خزنة', 'teal', 'cash', 'جرد الفلوس اللي في الدرج', () => cashCountSheet()],
   ['جرد', 'orange', 'check', 'جرد المخزون', () => (S.items.length ? countSheet() : (setView('stock'), toast('ضيف أصنافك الأول', { icon: 'box' })))], ['صنف', 'orange', 'box', 'ضيف صنف للمخزون', () => itemSheet()],
   ['زبون', 'green', 'plus', 'ضيف زبون أو مورد', () => { S.ui.bookSide = 'cust'; newPartySheet(); }], ['بحث', 'gray', 'search', 'دوّر في كل حاجة', () => globalSearch()],
   ['ورشة', 'purple', 'wand', 'افتح الورشة', () => openWS()], ['شنطة', 'indigo', 'brief', 'شنطة المحاسب', () => bagDialog()],
-  ['بوصلة', 'teal', 'compass', 'رصيدك المتوقع', () => setView('compass')], ['ضرايب', 'red', 'receipt', 'الضريبة المتوقعة', () => setView('tax')],
+  ['شيكات', 'green', 'cheque', 'الشيكات المفتوحة', () => chequesSheet()], ['سيولة', 'teal', 'compass', 'رصيدك المتوقع', () => setView('compass')], ['ضرايب', 'red', 'receipt', 'الضريبة المتوقعة', () => setView('tax')],
   ['مخزون', 'orange', 'box', 'الأصناف والكميات', () => setView('stock')], ['قوائم', 'blue', 'statements', 'القوائم المالية', () => setView('statements')],
   ['دليل', 'green', 'guide', 'دليل الاستخدام', () => { setView('prefs'); setStack = ['root', 'guide']; renderWork(); }], ['إعدادات', 'gray', 'prefs', 'الإعدادات', () => { setView('prefs'); setStack = ['root']; renderWork(); }],
 ];
@@ -7045,7 +7170,7 @@ afterBoot = function () {
   const ch = $('#chatNav .ch-side'); if (ch && !$('[data-act2="gsearch"]', ch)) ch.insertAdjacentHTML('afterbegin', `<button type="button" class="eye-btn" data-act2="gsearch" aria-label="بحث">${ic('search')}</button>`);
   const h = (location.hash || '').slice(1), sv = S.settings.startView;
   if (h === 'ws') setTimeout(() => openWS(), 300);
-  else if (!h && sv && sv !== 'auto' && S.settings.onboarded) { if (sv === 'chat' && isDesk()) {} else setView(sv, { instant: true, noHash: true }); }
+  else if (!h && sv && sv !== 'auto' && S.settings.onboarded) { /* startView4 */ }
 };
 document.addEventListener('click', e => { if (e.target.closest('[data-nudge="later"]')) { S.ui.dcSeen = today(); save(); } }, true);
 
@@ -7053,33 +7178,37 @@ document.addEventListener('click', e => { if (e.target.closest('[data-nudge="lat
    دليل الاستخدام: illustrated, practical, inside the settings
    ========================================================= */
 const GUIDE = [
+  { id: 'home', icon: 'home', color: 'blue', title: 'الرئيسية', short: 'اللي محتاج منك النهارده', img: 'home',
+    steps: ['فوق: الدرج فيه كام، وبعت وصرفت كام النهارده.', 'تحت: «محتاج منك»: شيك هيستحق، زبون متأخر، إيجار ميعاده جه. كل سطر بزرار يخلّصه.', 'دوس على السطر نفسه عشان الاختيارات التانية: اترفض، مش الشهر ده، فكّرني بعدين.', 'من الإعدادات ← «بتستخدم دفتر كـ» اختار صاحب الشغل أو محاسب أو سكرتارية، والشاشة تتظبط عليك.'], tries: [], tip: 'المصاريف الثابتة بتظهر لوحدها بعد ما تتكرر شهرين ورا بعض.' },
+  { id: 'cheque', icon: 'cheque', color: 'green', title: 'الشيكات', short: 'كل شيك بميعاده', img: 'cheque',
+    steps: ['قول ميعاد الشيك وإنت بتسجّله: «خدت شيك من محمد بـ 20000 يستحق 15 يناير».', 'الشيك مش هيدخل البنك في الأرقام غير لما يتحصّل فعلاً.', 'قبل ميعاده بيومين هيظهرلك في الرئيسية: دوس «حصّلته».', 'لو اترفض اكتب «الشيك بتاع محمد اترفض» وهيرجع دين عليه.'], tries: ['خدت شيك من محمد حسن بـ 5000 يستحق آخر الشهر'], tip: 'كل الشيكات المفتوحة في «المزيد» ← «الشيكات».' },
   { id: 'chat', icon: 'chat', color: 'blue', title: 'سجّل بالكلام', short: 'اكتب العملية زي ما بتحكيها', img: 'chat',
-    steps: ['افتح «المحادثة» واكتب العملية بالعامية أو الفصحى، زي «بعت بضاعة بـ 3500 نصها كاش والباقي على الحساب».', 'دفتر بيطلّعلك قيد متوازن (مدين = دائن) وتحته «ليه كده؟» بيشرح اختار الحسابات دي ليه.', 'راجع السطور، تقدر تغيّر أي حساب أو مبلغ، وبعدين دوس «حفظ القيد».', 'لو فيه حاجة ناقصة (المبلغ أو كاش ولا آجل) هيسألك سؤال قصير بأزرار.'],
+    steps: ['دوس على «اكتب أو قول أي حاجة…» تحت، واكتب العملية زي «بعت بضاعة بـ 3500 نصها كاش والباقي على الحساب».', 'هيطلعلك كارت صغير: المبلغ والفلوس راحت فين. لو تمام دوس «حفظ»، ولو غلطت بعدها فيه «تراجع».', '«تعديل» بيفتح كل التفاصيل، و«عرض القيد» بيوريك المدين والدائن وليه اتسجّل كده.', 'لو فيه حاجة ناقصة (المبلغ أو كاش ولا آجل) هيسألك سؤال قصير بأزرار.'],
     tries: ['بعت بضاعة بـ 3500 نصها كاش والباقي على الحساب', 'دفعت إيجار المحل 6000 من البنك', 'دفعت إيجار 4000 وكهربا 600 ونت 300 كله كاش'],
     tip: 'تقدر تكتب أكتر من عملية في رسالة واحدة، ودفتر هيقسّمهم لقيود منفصلة.' },
   { id: 'slash', icon: 'slash', color: 'indigo', title: 'الأوامر السريعة «/»', short: 'كل حاجة بحرفين', img: 'slash',
     steps: ['في خانة الكتابة اكتب «/» بس.', 'هتطلع قايمة بكل الأوامر: /فاتورة، /تذكير، /قفلة، /خزنة، /جرد، /بحث، /ورشة…', 'كمّل كتابة أول حرفين من الأمر عشان تفلتر، ودوس عليه (أو Enter على الكمبيوتر).'],
     tries: [], tip: 'الأوامر أسرع طريقة توصل بيها لأي ميزة من غير ما تدوّر في القوايم.' },
-  { id: 'book', icon: 'users', color: 'green', title: 'النوتة الذكية', short: 'مين عليه فلوس ومن إمتى', img: 'book',
-    steps: ['لما تبيع آجل قول اسم الزبون: «بعت لمحمد بضاعة بـ 2500 على الحساب وهيدفع آخر الشهر».', 'افتح تبويب «النوتة»: فوق هتلاقي «فلوسك برا»، وتحته كل زبون بحسابه، والمتأخر بالأحمر.', 'دوس على أي زبون: هتشوف عمر الدين وحركاته، وزرار «استلمت دفعة» يسجّل الدفعة في ثانية.', 'زرار «فكّره» بيفتح واتساب برسالة مؤدبة جاهزة فيها المبلغ وطريقة الدفع.'],
+  { id: 'book', icon: 'users', color: 'green', title: 'الناس', short: 'مين عليه فلوس ومن إمتى', img: 'book',
+    steps: ['لما تبيع آجل قول اسم الزبون: «بعت لمحمد بضاعة بـ 2500 على الحساب وهيدفع آخر الشهر».', 'افتح تبويب «الناس»: فوق هتلاقي «فلوسك برا»، وتحته كل زبون بحسابه، والمتأخر بالأحمر.', 'دوس على أي زبون: هتشوف عمر الدين وحركاته، وزرار «استلمت دفعة» يسجّل الدفعة في ثانية.', 'زرار «فكّره» بيفتح واتساب برسالة مؤدبة جاهزة فيها المبلغ وطريقة الدفع.'],
     tries: ['بعت لمحمد حسن بضاعة بـ 2500 على الحساب وهيدفع آخر الشهر', 'حصلت من محمد حسن 1000 كاش'], tip: 'لو حطيت رقم موبايل الزبون في صفحته، التذكير بيروح له على طول من غير ما تختاره.' },
   { id: 'customer', icon: 'eye', color: 'blue', title: 'وضع الزبون', short: 'فرّج الزبون على حسابه بس', img: 'customer',
-    steps: ['افتح الزبون من «النوتة» ودوس «اعرض للزبون».', 'هتطلع شاشة نضيفة فيها اسمه وحركاته والمطلوب منه بس، ومفيش أي رقم تاني من شغلك.', 'دوس «ابعتها صورة» عشان تبعتها له، أو «واتساب» للرسالة.'], tries: [], tip: 'ضيف عنوان أو رابط إنستاباي من الإعدادات ← بيانات المحل، وهيظهر في الشاشة كود QR يدفع بيه.' },
+    steps: ['افتح الزبون من «الناس» ودوس «اعرض للزبون».', 'هتطلع شاشة نضيفة فيها اسمه وحركاته والمطلوب منه بس، ومفيش أي رقم تاني من شغلك.', 'دوس «ابعتها صورة» عشان تبعتها له، أو «واتساب» للرسالة.'], tries: [], tip: 'ضيف عنوان أو رابط إنستاباي من الإعدادات ← بيانات المحل، وهيظهر في الشاشة كود QR يدفع بيه.' },
   { id: 'stock', icon: 'box', color: 'orange', title: 'المخزون والجرد', short: 'الكميات والتكلفة لوحدها', img: 'stock',
-    steps: ['افتح «المخزون» (من التحليلات على الموبايل) ودوس «ابدأ المخزون». دفتر هيسألك 3 أسئلة سريعة.', 'ضيف أصنافك: الاسم، الوحدة، التكلفة، سعر البيع، والكمية الموجودة.', 'بعد كده قول «بعت 3 كراتين زيت بـ 1800 كاش»: الكمية بتتخصم وتكلفة البضاعة بتتحسب لوحدها.', 'زرار «جرد»: تكتب الموجود فعلاً، ودفتر يطلّع العجز والزيادة ويسجّلهم.'],
+    steps: ['افتح «المخزون» من «المزيد» ودوس «ابدأ المخزون». دفتر هيسألك 3 أسئلة سريعة.', 'ضيف أصنافك: الاسم، الوحدة، التكلفة، سعر البيع، والكمية الموجودة.', 'بعد كده قول «بعت 3 كراتين زيت بـ 1800 كاش»: الكمية بتتخصم وتكلفة البضاعة بتتحسب لوحدها.', 'زرار «جرد»: تكتب الموجود فعلاً، ودفتر يطلّع العجز والزيادة ويسجّلهم.'],
     tries: ['اشتريت 10 كراتين زيت بـ 4000 كاش', 'بعت 3 كراتين زيت بـ 1800 كاش'], tip: 'تقدر تبيع أكتر من صنف في جملة: «بعت 3 زيت و2 سكر بـ 2700 كاش».' },
   { id: 'cash', icon: 'cash', color: 'teal', title: 'جرد الخزنة وقفلة اليوم', short: 'الدرج مظبوط؟', img: 'cash',
-    steps: ['آخر اليوم اكتب «/خزنة» أو افتح المخزون ← «جرد الخزنة».', 'عدّ الفلوس بالفئات (200، 100، 50…) بزراير + و −.', 'دفتر يقارن بالمفروض: مظبوط ✓، أو يقولك العجز/الزيادة، وتختار «نسيت أسجّل حاجة» أو تسجّله.', '«/قفلة» بتوريك ملخص اليوم: بعت كام، كسبت كام، صرفت كام، وفي الدرج كام. وتقدر تبعته على واتساب.'], tries: [], tip: 'من الإعدادات ← التذكيرات اختار ميعاد «قفلة اليوم» وهتظهرلك لوحدها بعد الميعاد.' },
-  { id: 'ws', icon: 'wand', color: 'purple', title: 'الورشة', short: 'فواتير وتقارير وعقود', img: 'ws',
-    steps: ['افتح الورشة من الإعدادات (الكارت البنفسجي) أو اكتب «/ورشة».', 'اطلب بالكلام: «اعملي كشف حساب لمحمد PDF» أو «فاتورة لمحمد فيها 3 كراتين زيت بـ 600».', 'لو فيه حاجة ناقصة هيسألك (مين؟ أنهي فترة؟ PDF ولا Word؟).', 'أو افتح «القوالب» واختار، واملا الخانات. كل ملف بيتحفظ في «المكتبة» وتقدر تعدّله وتبعته تاني.'], tries: [], tip: 'لون الفواتير ومقاس الورق (A4 أو إيصال حراري 80 مم) من الإعدادات ← شكل الفواتير والملفات.' },
-  { id: 'compass', icon: 'compass', color: 'teal', title: 'بوصلة السيولة', short: 'هتتزنق إمتى؟', img: 'compass',
-    steps: ['بعد حوالي 3 أسابيع من التسجيل، افتح «بوصلة السيولة».', 'هتشوف رصيدك المتوقع يوم بيوم لحد شهر قدام، والمصاريف الجاية والتحصيلات بمواعيدها.', 'لو الرصيد هينزل تحت حد الأمان، هتطلعلك تحذير واقتراح: «لو حصّلت من فلان هتعدّي».'], tries: [], tip: 'حد الأمان ومدة التوقع من الإعدادات ← بوصلة السيولة.' },
+    steps: ['آخر اليوم اكتب «/خزنة» أو افتح «المزيد» ← «عدّ الدرج».', 'عدّ الفلوس بالفئات (200، 100، 50…) بزراير + و −.', 'دفتر يقارن بالمفروض: مظبوط ✓، أو يقولك العجز/الزيادة، وتختار «نسيت أسجّل حاجة» أو تسجّله.', '«/قفلة» بتوريك ملخص اليوم: بعت كام، كسبت كام، صرفت كام، وفي الدرج كام. وتقدر تبعته على واتساب.'], tries: [], tip: 'من الإعدادات ← التذكيرات اختار ميعاد «قفلة اليوم» وهتظهرلك لوحدها بعد الميعاد.' },
+  { id: 'ws', icon: 'wand', color: 'purple', title: 'الملفات والورشة', short: 'فواتير وخطابات وعقود', img: 'ws',
+    steps: ['افتح «الملفات» واختار: فاتورة، عرض سعر، خطاب، إيصال، كشف حساب، أو عقد.', 'أو اطلبها من أي شاشة: «اعملي فاتورة لمحمد بـ 3500» أو «اكتبلي خطاب لشركة النور».', 'لو فيه حاجة ناقصة هيسألك (مين؟ أنهي فترة؟ PDF ولا Word؟).', 'أو افتح «القوالب» واختار، واملا الخانات. كل ملف بيتحفظ في «المكتبة» وتقدر تعدّله وتبعته تاني.'], tries: [], tip: 'لون الفواتير ومقاس الورق (A4 أو إيصال حراري 80 مم) من الإعدادات ← شكل الفواتير والملفات.' },
+  { id: 'compass', icon: 'compass', color: 'teal', title: 'السيولة', short: 'هتتزنق إمتى؟', img: 'compass',
+    steps: ['بعد حوالي 3 أسابيع من التسجيل، افتح «السيولة» من «المزيد».', 'هتشوف رصيدك المتوقع يوم بيوم لحد شهر قدام، والمصاريف الجاية والتحصيلات بمواعيدها.', 'لو الرصيد هينزل تحت حد الأمان، هتطلعلك تحذير واقتراح: «لو حصّلت من فلان هتعدّي».'], tries: [], tip: 'حد الأمان ومدة التوقع من الإعدادات ← الناس والمخزون والضرايب ← السيولة.' },
   { id: 'tax', icon: 'receipt', color: 'red', title: 'الضرايب والشنطة', short: 'ضريبتك وملف المحاسب', img: 'tax',
-    steps: ['افتح «الضرايب» وجاوب سؤالين (النظام المبسط ولا العادي؟ مسجّل في القيمة المضافة؟).', 'هتشوف الضريبة المتوقعة من حجم أعمالك، وإقرار القيمة المضافة الشهري.', '«شنطة المحاسب» (من البيانات أو «/شنطة»): ملف Excel فيه كل التقارير ومعاه ملخص PDF تبعتهم للمحاسب.'], tries: [], tip: 'الأرقام تقديرية؛ التسجيل والإقرار بيتعملوا على بوابة مصلحة الضرايب.' },
+    steps: ['افتح «الضرايب» من «المزيد» وجاوب سؤالين (النظام المبسط ولا العادي؟ مسجّل في القيمة المضافة؟).', 'هتشوف الضريبة المتوقعة من حجم أعمالك، وإقرار القيمة المضافة الشهري.', '«شنطة المحاسب» (من «المزيد» أو «/شنطة»): ملف Excel فيه كل التقارير ومعاه ملخص PDF تبعتهم للمحاسب.'], tries: [], tip: 'الأرقام تقديرية؛ التسجيل والإقرار بيتعملوا على بوابة مصلحة الضرايب.' },
   { id: 'invoice', icon: 'image', color: 'pink', title: 'صوّر الفاتورة أو اتكلم', short: 'من غير كتابة', img: 'invoice',
     steps: ['دوس «+» جنب خانة الكتابة وصوّر فاتورة مطبوعة واضحة.', 'دفتر بيقرا الإجمالي والضريبة والتاريخ واسم المورد ويعمل القيد، كله على جهازك.', 'أو دوس الميكروفون وقول العملية بصوتك (لو متصفحك بيدعم).'], tries: [], tip: 'لزق رسالة البنك أو إنستاباي في خانة الكتابة وهيفهمها كمان.' },
   { id: 'safe', icon: 'shield', color: 'gray', title: 'الأمان والنسخ الاحتياطي', short: 'بياناتك على جهازك', img: 'safe',
-    steps: ['كل بياناتك متخزّنة على جهازك بس.', 'من الإعدادات ← البيانات خد «نسخة احتياطية» وابعتها لنفسك على واتساب أو درايف كل أسبوع.', 'شغّل القفل برقم سري أو البصمة من الأمان والخصوصية.', 'بعد ما تقفل الشهر، اقفل الفترة من «القيود والفترات» عشان الأرقام ما تتغيّرش بالغلط.'], tries: [], tip: 'زرار العين فوق بيخبّي الأرقام لو حد جنبك.' },
+    steps: ['كل بياناتك متخزّنة على جهازك بس.', 'دفتر بياخد نسخة يومية على الجهاز لوحده. ومن الإعدادات ← البيانات والنسخ خد «نسخة احتياطية» وابعتها لنفسك كل أسبوع عشان لو الجهاز ضاع.', 'شغّل القفل برقم سري أو البصمة من الأمان والخصوصية.', 'بعد ما تقفل الشهر، اقفل الفترة من «القيود والفترات» عشان الأرقام ما تتغيّرش بالغلط.'], tries: [], tip: 'زرار العين فوق بيخبّي الأرقام لو حد جنبك.' },
 ];
 const GIMG = id => `./lib/guide/${id}.webp`;
 Object.assign(PAGES, {
@@ -7306,7 +7435,7 @@ function answerQ(text) {
     return `مصاريفك ${pn}: ${mny(st.opex)}\n` + st.list.slice(0, 5).map(([a, v]) => `• ${a}: ${mny(v)} (${Math.round(v / st.opex * 100)}٪)`).join('\n');
   }
   /* الدرج والبنك */
-  if (/الدرج|الخزنه|الخزنة|الكاش|النقديه|النقدية|معايا كام|في ايدي/.test(t) && !/البنك/.test(t)) return `في الدرج دلوقتي ${mny(balOf(CASH))} حسب الدفتر.${balOf(CASH) < 0 ? ' ⚠️ الرصيد بالسالب، غالباً في عملية قبض ما اتسجّلتش أو مصروف اتسجّل كاش وهو من البنك.' : ''} لو عايز تتأكد، اعمل «عدّ الدرج» من شاشة المخزون.`;
+  if (/الدرج|الخزنه|الخزنة|الكاش|النقديه|النقدية|معايا كام|في ايدي/.test(t) && !/البنك/.test(t)) return `في الدرج دلوقتي ${mny(balOf(CASH))} حسب الدفتر.${balOf(CASH) < 0 ? ' ⚠️ الرصيد بالسالب، غالباً في عملية قبض ما اتسجّلتش أو مصروف اتسجّل كاش وهو من البنك.' : ''} لو عايز تتأكد، اعمل «عدّ الدرج» من «المزيد».`;
   if (/البنك|الحساب البنكي|رصيدي/.test(t)) return `رصيد البنك حسب الدفتر: ${mny(balOf(BANK))}\nوالدرج: ${mny(balOf(CASH))}\nإجمالي الفلوس اللي معاك: ${mny(balOf(BANK) + balOf(CASH))}`;
   /* ديون */
   const book = [...partyBook().values()];
@@ -7319,7 +7448,7 @@ function answerQ(text) {
   if (/مين عليه|عليهم|الديون اللي بره|فلوسي بره|ليا بره|ليا كام|الشكك|الاجل|الآجل|مديونين|العملاء/.test(t) && !/عليا|مديون لمين/.test(t)) {
     const l = book.filter(p => p.cust > 0.005).sort((a, b) => b.cust - a.cust);
     if (!l.length) return 'ولا حد عليه فلوس 👌 كل الزباين خالصين.';
-    return `ليك بره ${mny(sum(l, p => p.cust))} عند ${l.length} ${l.length > 10 ? 'زبون' : 'زباين'}:\n` + l.slice(0, 5).map(p => `• ${p.name}: ${mny(p.cust)}${p.aging && p.aging.overdue > 0 ? ' ⏰' : ''}`).join('\n') + (l.length > 5 ? `\n… والباقي في «النوتة»` : '');
+    return `ليك بره ${mny(sum(l, p => p.cust))} عند ${l.length === 1 ? 'زبون واحد' : l.length === 2 ? 'اتنين' : l.length + (l.length > 10 ? ' زبون' : ' زباين')}:\n` + l.slice(0, 5).map(p => `• ${p.name}: ${mny(p.cust)}${p.aging && p.aging.overdue > 0 ? ' ⏰' : ''}`).join('\n') + (l.length > 5 ? `\n… والباقي في «الناس»` : '');
   }
   if (/عليا|مديون لمين|ديوني|للموردين|الموردين/.test(t)) {
     const l = book.filter(p => p.supp > 0.005).sort((a, b) => b.supp - a.supp);
@@ -7462,7 +7591,809 @@ msgHTML = function (m) {
 setTimeout(() => { brainLoad(); }, 1200);
 /* V3-END */
 
-window.__daftar = { splitSegments, numify, prep, expHit, parseLocal, parseRules: (t, c) => _pl3(t, c), brainLoad, brainPredict, brainSpell, answerQ, followUp, get BRAIN() { return BRAIN; }, normalize, readInvoice, invoiceSentence, deriveKeyword, get S() { return S; }, today, addDays, send: t => send(t) };
+/* V4-BEGIN — دفتر 4.0: الرئيسية، الكارت المختصر، الأدوار، الشيكات بميعادها، العملات، الملفات بالكلام، نسخ يومية */
+const NRV = 'أوراق القبض', NPY = 'أوراق الدفع';
+
+/* ---------- الشيكات ---------- */
+const chqSide = e => e.kind === 'chqin' ? 'in' : e.kind === 'chqout' ? 'out' : '';
+const chqAmt = e => r2(Math.abs(sum(e.lines.filter(l => l.account === (chqSide(e) === 'out' ? NPY : NRV)), l => l.debit - l.credit)));
+/* الشيك مفتوح طول ما مفيش قيد بيقفله (تحصيل أو رفض)، فلو قيد التحصيل اتمسح الشيك بيرجع لوحده */
+function openCheques() {
+  const closed = new Set(S.entries.map(e => e.settles).filter(Boolean));
+  return S.entries.filter(e => chqSide(e) && !closed.has(e.id) && chqAmt(e) > 0.005)
+    .map(e => ({ e, side: chqSide(e), amt: chqAmt(e), due: e.due || e.date, party: e.party || '' })).sort((a, b) => a.due.localeCompare(b.due));
+}
+const addMonths = (d, n) => { const x = parseYmd(d), day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + n); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return ymd(x); };
+const CHQ_CUE = '(?:(?:و)?(?:مستحق|يستحق|تستحق|هيستحق|استحقاق(?:ه|ها)?|(?:ه)?يتصرف|(?:ه)?يتحصل|يصرف|بتاريخ|تاريخه|لتاريخ|(?:م)?(?:ي)?عاده|(?:بعد )?ميعاده|لحد|مؤجل ل|ماجل ل))\\s*(?:يوم\\s+|في\\s+|ل|بتاريخ\\s+)?';
+const N_DAYS = { 'عشره': 10, 'عشر': 10, 'خمستاشر': 15, 'عشرين': 20, 'تلاتين': 30, 'ثلاثين': 30, 'اربعين': 40, 'خمسه واربعين': 45, 'خمسه و اربعين': 45, 'خمسين': 50, 'ستين': 60, 'تسعين': 90, 'تلات': 3, 'تلت': 3, 'ثلاث': 3, 'اربع': 4, 'خمس': 5, 'ست': 6, 'سبع': 7, 'تمن': 8, 'تسع': 9 };
+const N_WORD = { 'اسبوعين': 14, 'اسبوع': 7, 'شهرين': 'm2', 'شهر': 'm1', 'يومين': 2 };
+function chqDue(t, base) {
+  const mon = Object.keys(MONTHS).join('|'); let m;
+  const hit = (d, m0) => validDate(d) ? { due: d, i: m0.index, j: m0.index + m0[0].length } : null;
+  const future = (y, mo, d, given, cue) => { let s = `${y}-${pad(mo)}-${pad(d)}`; if (!validDate(s)) return null; if (s <= base && !given) { const n = `${y + 1}-${pad(mo)}-${pad(d)}`; if (daysBetween(s, base) > (cue ? 60 : 200) && validDate(n)) s = n; } return s; };
+  const Y = +base.slice(0, 4), B = '(?:^|\\s)', END = '(?=$|[\\s،,.])';
+  if ((m = new RegExp(`${B}(${CHQ_CUE})?(?:ل|في\\s+|يوم\\s+)?(\\d{1,2})\\s*(?:من\\s*|في\\s*)?(${mon})(?:\\s*(\\d{4}))?${END}`).exec(t))) { const s = future(m[4] ? +m[4] : Y, MONTHS[m[3]], m[2], m[4], m[1]); if (s && (m[1] || s > base)) return hit(s, m); }
+  if ((m = new RegExp(`${B}(${CHQ_CUE})?(?:ل|في\\s+|يوم\\s+)?(\\d{1,2})\\s*[\\/\\-]\\s*(\\d{1,2})(?:\\s*[\\/\\-]\\s*(\\d{2,4}))?${END}`).exec(t))) { let y = m[4] ? +m[4] : Y; if (y < 100) y += 2000; const s = future(y, m[3], m[2], m[4], m[1]); if (s && (m[1] || s > base)) return hit(s, m); }
+  if ((m = new RegExp(`${B}(?:${CHQ_CUE})?(?:و)?بعد\\s+(\\d+|${Object.keys(N_DAYS).sort((a, b) => b.length - a.length).join('|')})\\s+(يوم|ايام|تيام|اسبوع|اسابيع|شهر|شهور|اشهر)${END}`).exec(t))) { const n = +m[1] || N_DAYS[m[1]]; return hit(/شه/.test(m[2]) ? addMonths(base, n) : addDays(base, /سب|ساب/.test(m[2]) ? n * 7 : n), m); }
+  if ((m = new RegExp(`${B}(?:${CHQ_CUE})?بعد\\s+(اسبوعين|اسبوع|شهرين|شهر|يومين)${END}`).exec(t))) { const n = N_WORD[m[1]]; return hit(typeof n === 'string' ? addMonths(base, +n[1]) : addDays(base, n), m); }
+  if ((m = new RegExp(`${B}(?:${CHQ_CUE})?(?:ل)?بعد بكره${END}`).exec(t))) return hit(addDays(base, 2), m);
+  if ((m = new RegExp(`${B}(?:${CHQ_CUE})?(?:ل)?بكره${END}`).exec(t))) return hit(addDays(base, 1), m);
+  if ((m = new RegExp(`${B}(?:${CHQ_CUE})?(?:ل|في\\s+)?(?:اخر|نهايه)\\s+(?:ال)?شهر(\\s+(?:ال)?جاي)?${END}`).exec(t))) { const d = parseYmd(base); return hit(ymd(new Date(d.getFullYear(), d.getMonth() + (m[1] ? 2 : 1), 0)), m); }
+  if ((m = new RegExp(`${B}(?:${CHQ_CUE})?(?:ل|في\\s+)?اول\\s+(?:ال)?شهر(?:\\s+(?:ال)?جاي)?${END}`).exec(t))) { const d = parseYmd(base); return hit(ymd(new Date(d.getFullYear(), d.getMonth() + 1, 1)), m); }
+  if ((m = new RegExp(`${B}(?:${CHQ_CUE})?(?:ل|في\\s+)?(?:ال)?(شهر|اسبوع)\\s+(?:ال)?جاي${END}`).exec(t))) return hit(m[1] === 'شهر' ? addMonths(base, 1) : addDays(base, 7), m);
+  if ((m = new RegExp(`${B}${CHQ_CUE}(?:يوم\\s+)?(\\d{1,2})${END}`).exec(t)) && +m[1] >= 1 && +m[1] <= 31) { let s = base.slice(0, 8) + pad(m[1]); if (!validDate(s) || s < base) { const f = addMonths(base.slice(0, 8) + '01', 1); s = f.slice(0, 8) + pad(m[1]); } return hit(s, m); }
+  for (const [w, k] of Object.entries(WEEKDAYS)) if ((m = new RegExp(`${B}(${CHQ_CUE})?(?:ل|يوم\\s+)?${w}(\\s+(?:ال)?جاي)?${END}`).exec(t)) && (m[1] || m[2])) { let add = (k - parseYmd(base).getDay() + 7) % 7; if (!add) add = 7; return hit(addDays(base, add), m); }
+  return null;
+}
+/* حوّل سطر البنك في قيد الشيك لأوراق قبض أو دفع لحد ميعاده */
+function toCheque(e, due) {
+  const b = e.lines.filter(l => l.account === BANK || l.account === NRV || l.account === NPY); if (b.length !== 1) return false;
+  const l = b[0], inn = l.debit > 0;
+  l.account = inn ? NRV : NPY; l.type = inn ? 'asset' : 'liability';
+  e.kind = inn ? 'chqin' : 'chqout'; e.due = due; return true;
+}
+function chequeSentence(raw) {
+  const t = fold(stripMarks(raw)).trim();
+  if (!/(?:^|\s)(?:ال)?شيك(?:ات)?(?:\s|$)/.test(t)) return null;
+  const bad = /(?:^|\s)(?:اترفض|ارتد|مرتد|رجع|راجع|مرفوض|بدون رصيد|من غير رصيد|مالوش رصيد)(?:\s|$)/.test(t), good = /(?:^|\s)(?:اتحصل|اتصرف|صرفته|حصلته|اتحصلت|صرفنا|حصلنا|نزل|دخل البنك)(?:\s|$)/.test(t);
+  const take = /^(?:انا\s+)?(?:حصلت|حصلنا|صرفت|صرفنا|قبضت|حصل)\s+(?:ال)?شيك(?:\s|$)/.test(t) && !/\d/.test(numify(t)) && !/للخزنه|للدرج|كاش/.test(t);
+  if (!bad && !good && !take) return null;
+  if (/(?:^|\s)(?:استلمت|اخدت|خدت|بعت|اشتريت|دفعت)(?:\s|$)/.test(t)) return null;
+  const open = openCheques(), num = (numify(t).match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => n > 31);
+  const words = t.split(/\s+/).map(w => w.replace(/^(?:لل|ال|ل)(?=..)/, '')).filter(w => w.length > 2 && !/^(?:شيك|شيكات|بتاع|بتاعه|بتاعي|اترفض|ارتد|مرتد|رجع|راجع|مرفوض|بدون|رصيد|غير|مالوش|حصلت|حصلنا|صرفت|صرفنا|قبضت|حصل|انا|اتحصل|اتصرف|صرفته|حصلته|نزل|دخل|بنك|البنك|في|من|النهارده|امبارح|شركه|محل|مطعم|ابو|كان|بعد|علشان|عشان|تاني)$/.test(w) && !/^\d/.test(w));
+  let hit = open;
+  if (words.length) {
+    const score = c => { const ps = pkey(c.party).split(' ').map(p => p.replace(/^ال/, '')); return words.filter(w => ps.includes(w)).length; };
+    const best = Math.max(0, ...hit.map(score)); hit = best ? hit.filter(c => score(c) === best) : [];
+  }
+  if (num.length) hit = hit.filter(c => num.some(n => Math.abs(n - c.amt) < 0.01));
+  if (take && !bad && !good && hit.length !== 1) { if (!hit.length) return null; }
+  if (!hit.length) return { say: open.length ? `مش لاقي شيك مفتوح ${words.length ? `باسم «${words.join(' ')}»` : 'بالمبلغ ده'}. الشيكات المفتوحة عندك:\n${open.slice(0, 6).map(chqLine).join('\n')}` : 'مفيش شيكات مفتوحة متسجّلة عندك. لما تستلم شيك قول ميعاده، زي «خدت شيك من محمد بـ 5000 يستحق 15 يناير».' };
+  if (hit.length > 1) return { say: `فيه ${hit.length === 2 ? 'شيكين' : dg(hit.length) + (hit.length < 11 ? ' شيكات' : ' شيك')} ينطبق عليهم الكلام ده. قولي الاسم بالكامل أو المبلغ:\n${hit.slice(0, 6).map(chqLine).join('\n')}` };
+  return { entry: settleEntry(hit[0], bad ? 'bad' : 'done') };
+}
+const chqLine = c => `• ${c.side === 'in' ? 'من' : 'لـ'} ${c.party || NONAME}: ${mny(c.amt)} · ${fmtShort(c.due)}`;
+function settleEntry(c, how) {
+  const who = c.party ? ' - ' + c.party : '', inn = c.side === 'in';
+  const lines = how === 'done' ? (inn ? [[BANK, c.amt, 0], [NRV, 0, c.amt]] : [[NPY, c.amt, 0], [BANK, 0, c.amt]]) : (inn ? [[AR, c.amt, 0], [NRV, 0, c.amt]] : [[NPY, c.amt, 0], [AP, 0, c.amt]]);
+  return { date: today(), description: (how === 'done' ? (inn ? 'تحصيل شيك' : 'صرف شيك') : (inn ? 'شيك مرفوض' : 'شيك راجع')) + who, party: c.party || undefined, kind: how === 'done' ? 'chqdone' : 'chqbad', due: how === 'bad' && inn ? today() : undefined, settles: c.e.id, source: 'local',
+    explanation: how === 'done' ? (inn ? 'الشيك اتحصّل، ففلوسه دخلت البنك وما بقاش ورقة قبض.' : 'الشيك اتصرف من حسابك في البنك.') : (inn ? 'الشيك اترفض، فالمبلغ رجع دين على صاحبه.' : 'الشيك رجع، فالمبلغ لسه عليك للمورد.'),
+    lines: lines.map(([account, debit, credit]) => ({ account, debit, credit })) };
+}
+function settleCheque(id, how) {
+  const c = openCheques().find(x => x.e.id === id); if (!c) return null;
+  const e = normalize(settleEntry(c, how)); if (isLocked(e.date)) { lockMsg(); return null; }
+  postEntry(e); save(); refreshAll(); haptic('success'); sound('success');
+  toast(how === 'done' ? `${money(c.amt, { dec: false })} ${c.side === 'in' ? 'دخلوا البنك' : 'خرجوا من البنك'}` : `الشيك رجع والمبلغ بقى ${c.side === 'in' ? 'دين على' : 'عليك لـ'} ${c.party || NONAME}`, { title: how === 'done' ? 'الشيك اتقفل' : 'شيك مرفوض', ms: 6500, action: { label: 'تراجع', fn: () => undoEntry(e.id) } });
+  return e;
+}
+function undoEntry(id) {
+  const i = S.entries.findIndex(x => x.id === id); if (i < 0) return false;
+  if (isLocked(S.entries[i].date)) { lockMsg(); return false; }
+  const [g] = S.entries.splice(i, 1); if (g.seq === S.seq) S.seq--;
+  invalidate(); save(); refreshAll(); renderChatStamps(); return true;
+}
+
+/* ---------- العملات: ما نسجّلش 100 دولار على إنها 100 جنيه ---------- */
+const FX_W = '(?:دولار(?:ات)?|يورو|ريال(?:ات)?|درهم|دراهم|دينار|استرليني)';
+const fxKey = w => /دولار/.test(w) ? 'دولار' : /يورو/.test(w) ? 'يورو' : /ريال/.test(w) ? 'ريال' : /در/.test(w) ? 'درهم' : /دينار/.test(w) ? 'دينار' : 'استرليني';
+function fxRewrite(raw) {
+  const o0 = prep(raw).o; let t = fold(o0); if (!new RegExp(FX_W).test(t)) return null;
+  const home = fold((CURS[S.settings.cur] || CURS.EGP).ar);
+  let o = o0.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  if (!new RegExp(`\\d\\s*(?:الف|الاف)?\\s*${FX_W}`).test(fold(o)) || new RegExp(`\\d\\s*(?:الف|الاف)\\s*${FX_W}`).test(fold(o))) { o = numify(fold(o)); }
+  t = fold(o); if (t.length !== o.length) { o = t; }
+  const rateRe = new RegExp(`(?:^|\\s)(?:و)?(?:علي\\s+|ب)?(?:سعر\\s+(?:صرف\\s+)?|السعر\\s+|سعر الصرف\\s*|ال(?=${FX_W.slice(3, -1).split('|')[0].slice(0, 5)}))?(?:ال)?(${FX_W})\\s*(?:كان\\s+|بقي\\s+)?(?:ب|ـ|=|:|على|علي)?\\s*(\\d+(?:\\.\\d+)?)(?:\\s*جنيه)?(?=$|[\\s،,.])`);
+  const rateRe2 = /(?:^|\s)(?:و)?(?:علي\s+|ب)?(?:سعر(?:\s+ال(?:صرف|تحويل))?|الصرف)\s*(?:ب|=|:)?\s*(\d+(?:\.\d+)?)(?:\s*جنيه)?(?=$|[\s،,.])/;
+  const amtRe = new RegExp(`(\\d+(?:,\\d{3})*(?:\\.\\d+)?)\\s*(${FX_W})(?![\\u0600-\\u06FF])`);
+  const am = amtRe.exec(t); if (!am) return null;
+  const k = fxKey(am[2]); if (home.includes(k)) return null;
+  const v = +am[1].replace(/,/g, ''); if (!(v > 0)) return null;
+  const rest = t.slice(0, am.index) + ' '.repeat(am[0].length) + t.slice(am.index + am[0].length);
+  if ((rest.match(new RegExp(amtRe.source, 'g')) || []).length) return { multi: true, k };
+  const rm = rateRe.exec(rest) || rateRe2.exec(rest);
+  if (!rm) {
+    if (/\d/.test(rest.replace(/\d{1,2}\s*[\/\-]\s*\d{1,2}/g, ''))) return { multi: true, k };
+    return { need: true, k, v };
+  }
+  const rate = +(rm[2] || rm[1]); if (!(rate > 0)) return null;
+  let out = o.slice(0, am.index) + `${r2(v * rate)}` + ' '.repeat(Math.max(0, am[0].length - String(r2(v * rate)).length)) + o.slice(am.index + am[0].length);
+  const shift = out.length - o.length, ri = rm.index >= am.index ? rm.index + shift : rm.index;
+  out = (out.slice(0, ri) + ' ' + out.slice(ri + rm[0].length)).replace(/\s+/g, ' ').trim();
+  return { text: out, k, v, rate, total: r2(v * rate) };
+}
+
+/* ---------- «اعملي فاتورة…»: طلب ملف مش عملية ---------- */
+const DOC_VERB = /^(?:(?:لو سمحت|من فضلك|ممكن|يا ريت|ياريت|عايزك|عاوزك|عايزاك)\s+)*(?:(?:ا)?عمل(?:ي|لي|يلي|ولي|لنا|يلنا)?|(?:ت)?عمل(?:ي|لي|يلي)|(?:ا|ت)?كتب(?:ي|لي|يلي|لنا)?|(?:ت)?جهز(?:ي|لي|يلي|لنا)?|(?:ت)?طلع(?:ي|لي|يلي|لنا)?|(?:ت|ا)?طبع(?:ي|لي|يلي|لنا)?|(?:ت)?حضر(?:ي|لي|يلي|لنا)?|هات(?:ي|لي|يلي)?|عايز|عايزه|عاوز|عاوزه|محتاج|محتاجه|ابعت(?:ي|لي|يلي)?)\s+(?:ال|لي\s+)?(?:نموذج\s+)?(فاتوره|عرض سعر|عرض اسعار|خطاب|جواب|ايصال|وصل استلام|كشف حساب|كشف|عقد|مذكره|محضر جرد|قايمه الدخل|قائمه الدخل|ميزان|الميزانيه|ميزانيه|تقرير|شنطه المحاسب)(?=\s|$)/;
+const DOC_BARE = /^(?:فاتوره|عرض سعر|عرض اسعار|خطاب|كشف حساب|عقد|ايصال)\s+(?:ل|لل|ال)?\S+/;
+function docAsk(raw) {
+  const t = fold(raw).replace(/\s+/g, ' ').trim();
+  const m = DOC_VERB.exec(t);
+  if (!m && !(DOC_BARE.test(t) && /^(?:خطاب|عرض سعر|عرض اسعار|كشف حساب|عقد)/.test(t))) return null;
+  if (/(?:^|\s)(?:دفعت|سددت|بعت|اشتريت|قبضت|استلمت|حصلت)(?:\s|$)/.test(t)) return null;
+  if (m && /^(?:عايز|عاوز|محتاج)/.test(t) && /(?:^|\s)(?:اعرف|اشوف|ادفع|اسدد)(?:\s|$)/.test(t)) return null;
+  const q = wsParse(raw); if (!q.kind) return null;
+  const doc = { kind: q.kind, fmt: q.fmt, period: q.period };
+  const cl = clean(raw).replace(/ـ/g, ''), fc = fold(cl), STOP = /^(?:ب|بـ|بمبلغ|بقيمه|فيها|فيه|بخصوص|عن|علي|على|بشان|بموضوع|موضوعه|pdf|وورد|word|اكسل|excel|و|يوم|بتاريخ|كاش|اجل|الشهر|السنه|السنادي|من|في|عشان|انه|انها|ان|نقدا|\d.*)$/i;
+  if (q.party && [...partyBook().values()].some(p => p.name === q.party)) doc.party = q.party;
+  else {
+    const pm = /(?:^|\s)(?:باسم|للعميل|للعميله|للزبون|للمورد|للسيد|للساده)\s+(\S.*)$/.exec(fc) || /(?:^|\s)ل(?:ل)?\s?(?!ي\s|نا\s|و\s|سه\s|حد\s|ما\s)([^\s\d].*)$/.exec(fc) || /(?:^|\s)مع\s+(\S.*)$/.exec(fc) || /كشف حساب\s+(\S.*)$/.exec(fc);
+    if (pm) { const s0 = pm.index + pm[0].length - pm[1].length, ws = cl.slice(s0).split(/\s+/), keep = []; for (const w of ws) { if (STOP.test(fold(w)) || keep.length >= 4) break; if (/^ب\d/.test(fold(w))) break; if (keep.length && ['letter', 'memo'].includes(doc.kind) && /^ب(?:ت|ال|طلب|رد|ش|خ|موعد|ميعاد)/.test(fold(w))) { doc.subject = clean(cl.slice(cl.indexOf(w)).slice(1)).slice(0, 80); break; } keep.push(w); } const nm = keep.join(' ').replace(/[،,.]+$/, ''); if (nm && !/^(?:الشهر|السنه|المحاسب|زبون|عميل)$/.test(fold(nm))) doc.party = nm; }
+  }
+  const sm = /(?:بخصوص|بشان|بموضوع|موضوعه|(?:^|\s)عن)\s+(.+)$/.exec(fc); if (sm && ['letter', 'memo', 'contract'].includes(doc.kind)) doc.subject = cl.slice(sm.index + sm[0].length - sm[1].length).replace(/\s*(?:pdf|word|وورد)\s*$/i, '').slice(0, 80);
+  if (doc.kind === 'contract' && !doc.subject) { const k = /عقد\s+(?!مع|ل)(\S+)/.exec(fc); if (k) doc.subject = 'عقد ' + cl.slice(k.index + k[0].length - k[1].length).split(/\s+/)[0]; }
+  const u = numify(fc).replace(/([^\d\s])([،,])/g, '$1 $2 '), nums = scanAmounts(u).filter(a => !a.pct).map(a => a.v);
+  if (needsLines(doc.kind)) { doc.lines = (q.lines || []).filter(l => l.name && !/^(?:فاتوره|عرض|ل)/.test(fold(l.name))); if (!doc.lines.length && nums.length === 1) doc.lines = [{ name: 'بضاعة', qty: 1, price: nums[0] }]; }
+  if (doc.kind === 'receipt' && nums.length) doc.amount = nums[0];
+  return doc;
+}
+function openDoc(d) {
+  if (d.kind === 'bag') { bagDialog(); return; }
+  if (['invoice', 'quote', 'receipt', 'letter', 'memo', 'contract'].includes(d.kind)) tplForm(d.kind, d);
+  else wsQuick(d.kind, { party: d.party, period: d.period, fmt: d.fmt });
+}
+
+/* ---------- المحلّل: طبقة 4.0 فوق اللي قبلها ---------- */
+const _pl4 = parseLocal;
+parseLocal = function (text, ctx = {}) {
+  const raw = String(text || '').replace(/\s+/g, ' ').trim(), none = { entries: [], questions: [], unknown: [] };
+  const doc = docAsk(raw); if (doc) return { ...none, doc };
+  const cs = chequeSentence(raw);
+  if (cs) { if (!cs.entry) return { ...none, say: cs.say }; const n = normalize(cs.entry); return { ...none, entries: [{ ...n, id: undefined, _src: raw, _party: cs.entry.party, _kind: cs.entry.kind, _settles: cs.entry.settles }] }; }
+  let src = String(text || ''), fx = null;
+  const wr = /^(?:انا\s+)?(كتبت|كتبنا|حررت|حررنا|طلعت|اديت|ادينا|سلمت|سلمنا)\s+شيك\s+(?=ل)/.exec(fold(src.trim())); if (wr) src = 'سددت بشيك ' + src.trim().slice(wr[0].length);
+  const f = fxRewrite(src.replace(/\s+/g, ' ').trim());
+  if (f && f.need) { const last = +((S.ui && S.ui.fx) || {})[f.k]; return { ...none, questions: [{ question: `سعر ال${f.k} كام دلوقتي؟ عشان أحسب الـ ${dg(f.v)} ${f.k} بال${esc((CURS[S.settings.cur] || CURS.EGP).ar.split(' ')[0])}.`, chips: last ? [String(last)] : [], qkind: 'fx', text: raw.replace(/[؟?.]+$/, '').replace(new RegExp(`\\s*سعر\\s+ال${f.k}\\s*$`), '') + ` سعر ال${f.k}` }] }; }
+  if (f && f.text) { fx = f; src = f.text; }
+  let due = null, late = false, cut = src;
+  const p0 = prep(src);
+  if (/(?:^|\s)(?:و)?(?:ب|ال|بال)?شيك(?:ات)?(?=\s|$|[،,.])/.test(p0.t)) {
+    const base = (ctx && ctx.date) || today(), h = chqDue(p0.t, base);
+    if (h) { due = h.due; cut = (p0.o.slice(0, h.i) + ' ' + p0.o.slice(h.j)).replace(/\s+/g, ' ').trim(); }
+    const mj = /(?:^|\s)(?:مؤجل|موجل|ماجل|اجل|بعدين)(?=\s|$)/.exec(prep(cut).t);
+    if (mj && /شيك(?:ات)?\s*$/.test(prep(cut).t.slice(0, mj.index + 1).trimEnd())) { const pc = prep(cut); late = !due; cut = (pc.o.slice(0, mj.index) + ' ' + pc.o.slice(mj.index + mj[0].length)).replace(/\s+/g, ' ').trim(); }
+  }
+  const r = _pl4(cut, ctx);
+  for (const e of r.entries) {
+    const keep = e._src;
+    if (r.entries.length === 1 && cut !== raw && (due || late || fx)) { e._src = raw; const n = BRAIN.notes.get(keep); if (n) BRAIN.notes.set(raw, n); }
+    if (/شيك/.test(fold(keep || '')) || ((due || late) && r.entries.length === 1)) {
+      if (due || late) {
+        const d = due || addMonths(e.date, 1), okC = toCheque(e, d);
+        if (okC) { e._kind = e.kind; e._due = d; { const pm = e.party || (/ - ([^-()]{2,40}?)(?: \(بشيك\))?$/.exec(e.description || '') || [])[1]; if (pm && !e._party) e._party = clean(pm); }
+          e.explanation = (e.kind === 'chqin' ? `الشيك لسه ميعاده ${fmtDate(d)}، فاتسجّل «${NRV}» ومش هيدخل البنك غير لما تحصّله.` : `الشيك هيتصرف ${fmtDate(d)}، فاتسجّل «${NPY}» والبنك هينقص وقتها.`);
+          if (late) { e._warn = e._assumed = true; e._warnText = 'ما قلتش ميعاد الشيك، فحطيته بعد شهر. غيّره تحت لو غير كده.'; }
+          else if (d < today()) { e._warn = e._assumed = true; e._warnText = 'ميعاد الشيك ده فات. لو اتحصّل خلاص امسح الميعاد.'; } }
+        else { e._warn = e._assumed = true; e._warnText = `ما عرفتش أربط ميعاد الشيك (${fmtShort(d)}) بالمبلغ ده. راجع القيد.`; }
+      } else if (e.lines.filter(l => l.account === BANK).length === 1 && !/للخزنه|للدرج|كاش/.test(fold(keep || ''))) { e._chqAsk = true; e._warn = e._assumed = true; e._warnText = 'حسبت الشيك كأنه اتصرف النهارده. لو ليه ميعاد حطه تحت.'; }
+    }
+    if (fx) { e.explanation = `${dg(fx.v)} ${fx.k} × ${dg(fx.rate)} = ${money(fx.total)}. ` + (e.explanation || ''); e._fx = [fx.k, fx.rate]; }
+    if (f && f.multi) { e._warn = e._assumed = true; e._warnText = `في كلامك مبلغ بال${f.k} ومبلغ تاني، ومش متأكد من التحويل. راجع المبلغ.`; }
+  }
+  for (const q of r.questions) if (q.text === undefined || cut !== raw) q.text = r.questions.length === 1 && !r.entries.length ? raw : q.text;
+  return r;
+};
+const _v2Meta4 = v2Meta;
+v2Meta = function (en) { const m = _v2Meta4(en) || {}; if (en._settles) m.settles = en._settles; if (en._warnText) m.warnText = en._warnText; if (en._chqAsk) m.chqAsk = true; if (en._fx) m.fx = en._fx; return Object.keys(m).length ? m : null; };
+const _v2Attach4 = v2Attach;
+v2Attach = function (e, meta) { _v2Attach4(e, meta); if (meta.settles && !S.entries.some(x => x.settles === meta.settles)) e.settles = meta.settles; if (meta.fx) S.ui.fx = { ...(S.ui.fx || {}), [meta.fx[0]]: meta.fx[1] }; if (e.kind && /^chq(?:in|out)$/.test(e.kind) && !e.lines.some(l => l.account === NRV || l.account === NPY)) delete e.kind; };
+
+/* ---------- أسئلة أكتر عن بياناتك ---------- */
+/* اللي إدّاك شيك لسه ميعاده ما جاش مش متأخر عليك بقيمته */
+const chqHeld = p => sum(openCheques().filter(c => c.side === 'in' && c.due >= today() && pkey(c.party) === p.key), c => c.amt);
+const lateAmt = p => p.cust > 0.005 && p.aging.overdue > 0.005 ? r2(Math.max(0, p.aging.overdue - chqHeld(p))) : 0;
+const isLate = p => lateAmt(p) > 0.005;
+const lateDays = p => p.aging.open.reduce((m, x) => Math.max(m, x.late), 0);
+const PQ_STOP = /^(?:كام|علي|عليه|عليها|عليهم|حساب|رصيد|ليه|ليها|ليا|لينا|عند|عنده|عندها|فلوس|دلوقتي|هو|هي|بتاع|بتاعه|باقي|الباقي|فاضل|لسه|من|في|ايه|يا|تري|كله|عندنا|عندي|لحد|النهارده|اللي|قد|اد)$/, PQ_WEAK = /^(?:ال)?(?:شركه|محل|مطعم|مكتب|مصنع|حاج|استاذ|مدام|مهندس|دكتور|معلم|زبون|عميل|مورد)$/;
+const _answerQ4 = answerQ;
+answerQ = function (text) {
+  const t = fold(String(text || '')).replace(/[؟?!.،,]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/(?:^|\s)(?:مين|انهي|اسماء).*(?:اتاخر|متاخر|مدفعش|ما دفعش|مادفعش|مدفعوش|مادفعوش|لسه ما)|(?:الزباين|العملاء|الناس) المتاخرين|^المتاخرين/.test(t)) {
+    const l = [...partyBook().values()].filter(isLate).sort((a, b) => lateAmt(b) - lateAmt(a));
+    if (!l.length) return 'محدش متأخر عليك 👌 كل اللي عليهم فلوس لسه ميعادهم ما جاش.';
+    return `${l.length === 1 ? 'واحد بس متأخر' : l.length === 2 ? 'اتنين متأخرين' : dg(l.length) + ' متأخرين'} عليك بـ ${mny(sum(l, lateAmt))}:\n` + l.slice(0, 6).map(p => `• ${p.name}: ${mny(lateAmt(p))} من ${daysAr(lateDays(p))}`).join('\n') + '\nتقدر تفكّرهم من الشاشة الرئيسية.';
+  }
+  if (/(?:^|\s)(?:ال)?شيكات(?:\s|$)/.test(t) && !/\d/.test(t)) {
+    const l = openCheques(); if (!l.length) return 'مفيش شيكات مفتوحة عندك دلوقتي.';
+    return `عندك ${l.length === 1 ? 'شيك واحد مفتوح' : l.length === 2 ? 'شيكين مفتوحين' : dg(l.length) + (l.length < 11 ? ' شيكات مفتوحة' : ' شيك مفتوح')}:\n` + l.slice(0, 8).map(chqLine).join('\n');
+  }
+  if (/^(?:كام\s+)?(?:علي|ليا|عليا|ل)\s*(?:ل)?(?:ال)?موردين(?:\s+كام)?$|^(?:كام\s+)?(?:عليا|علي)\s+لل?موردين/.test(t)) {
+    const l = [...partyBook().values()].filter(p => p.supp > 0.005).sort((a, b) => b.supp - a.supp);
+    return l.length ? `عليك للموردين ${mny(sum(l, p => p.supp))}:\n` + l.slice(0, 6).map(p => `• ${p.name}: ${mny(p.supp)}`).join('\n') : 'مفيش عليك حاجة للموردين 👌';
+  }
+  const sm = /^(?:هو\s+)?(?:كام\s+)?(?:عليا|علينا|علي)\s+(?:لل?)(.+?)(?:\s+كام)?$/.exec(t);
+  if (sm && /كام/.test(t)) {
+    const strong = sm[1].split(' ').filter(x => x && !PQ_STOP.test(x) && !PQ_WEAK.test(x)).map(x => x.replace(/^(?:ال|ل)(?=...)/, ''));
+    const hit = strong.length ? [...partyBook().values()].filter(p => p.name !== NONAME && strong.every(s => fold(p.name).split(' ').map(x => x.replace(/^ال(?=...)/, '')).includes(s))) : [];
+    if (hit.length === 1) return partyLine(hit[0]);
+  }
+  const m = /^(?:هو\s+)?(?:كام (?:فاضل |باقي |لسه )?علي|فاضل كام علي|باقي كام علي|فاضل علي|علي)\s+(.+?)(?:\s+كام)?$/.exec(t) || /^(.+?)\s+(?:(?:لسه|فاضل|باقي)\s+)?(?:عليه|عليها|عليهم|ليه|ليها|ليهم)\s+كام$/.exec(t) || /^(?:حساب|رصيد|كشف)\s+(.+?)(?:\s+(?:كام|ايه))?$/.exec(t);
+  if (m && S.entries.length && !/بنك|درج|خزن|كاش|كهرب|ايجار|مرتب|بضاع|مخزون|مصاريف|ارباح|مبيعات|موردين|زباين|عملاء|انا|احنا/.test(m[1])) {
+    const strict = /كام/.test(t), w = m[1].split(' ').filter(x => x && !PQ_STOP.test(x)).map(x => x.replace(/^لل(?=..)/, 'ال'));
+    const strong = w.filter(x => !PQ_WEAK.test(x)).map(x => x.replace(/^(?:ال|ل)(?=...)/, ''));
+    if (strong.length) {
+      const book = [...partyBook().values()].filter(p => p.name !== NONAME);
+      const hit = book.filter(p => { const pt = fold(p.name).split(' ').map(x => x.replace(/^ال(?=...)/, '')); return strong.every(s => pt.includes(s)); });
+      if (hit.length === 1) return partyLine(hit[0]);
+      if (hit.length > 1) return `فيه أكتر من واحد بالاسم ده:\n` + hit.slice(0, 6).map(p => `• ${p.name}: ${p.cust > 0.005 ? 'عليه ' + mny(p.cust) : p.supp > 0.005 ? 'ليه ' + mny(p.supp) : 'خالص'}`).join('\n');
+      if (strict) return `مش لاقي حد اسمه «${m[1]}» في حساباتك. ممكن يكون متسجّل باسم تاني، دوّر عليه في «الناس».`;
+    }
+  }
+  return _answerQ4(text);
+};
+function partyLine(p) {
+  const parts = [];
+  if (Math.abs(p.cust) > 0.005) parts.push(p.cust > 0 ? `${p.name} عليه ليك ${mny(p.cust)}` : `${p.name} ليه عندك ${mny(-p.cust)}`);
+  if (Math.abs(p.supp) > 0.005) parts.push(p.supp > 0 ? `إنت عليك لـ ${p.name} ${mny(p.supp)}` : `${p.name} عليه ليك ${mny(-p.supp)}`);
+  const cq = openCheques().filter(c => pkey(c.party) === p.key);
+  return (parts.join('\n') || `${p.name} حسابه خالص 👌`) + (cq.length ? `\nمنهم شيك بـ ${mny(sum(cq, c => c.amt))} ميعاده ${fmtShort(cq[0].due)}.` : '') + (isLate(p) ? `\n⏰ ${mny(lateAmt(p))} فات ميعادهم.` : '') + (p.last ? `\nآخر حركة: ${fmtDate(p.last)}` : '');
+}
+const _resp4 = respond;
+respond = function (text, extraCtx) {
+  if (!extraCtx && !(S.pendingQ && S.pendingQ.qkind === 'fx')) {
+    const r = parseLocal(text);
+    if (r.doc) { if (S.pendingQ) closeQuestion(); const D = DOCS[r.doc.kind]; botSay(`${D ? `${D.ar}${r.doc.party ? ' لـ ' + r.doc.party : ''}` : 'شنطة المحاسب'}: راجع البيانات ودوس «اعمل الملف». العملية نفسها مش هتتسجّل غير لما تقولي.`); setTimeout(() => openDoc(r.doc), 260); return; }
+    if (r.say) { if (S.pendingQ) closeQuestion(); botSay(r.say); return; }
+  }
+  return _resp4(text, extraCtx);
+};
+
+/* ---------- الأدوار والتبويبات ---------- */
+const ROLES = { owner: 'صاحب الشغل', accountant: 'محاسب', secretary: 'سكرتارية' };
+const ROLE_SUB = { owner: 'اللي في الدرج واللي محتاج منك', accountant: 'مدين ودائن ظاهرين، والقوائم والميزان قريبين', secretary: 'فواتير وخطابات ومواعيد الدفع، من غير مدين ودائن' };
+const role4 = () => ROLES[S.settings.role] ? S.settings.role : 'owner';
+const TABS4 = { owner: ['home', 'journal', 'book', 'more'], accountant: ['home', 'journal', 'book', 'more'], secretary: ['home', 'files', 'book', 'more'] };
+const RAIL4 = { owner: ['home', 'journal', 'book', 'analytics', 'more', 'prefs'], accountant: ['home', 'journal', 'book', 'statements', 'ledger', 'tax', 'more', 'prefs'], secretary: ['home', 'files', 'journal', 'book', 'more', 'prefs'] };
+Object.assign(P, { more4: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>', folder4: '<path d="M3.5 7A2.5 2.5 0 0 1 6 4.5h3.4l2.2 2.5H18A2.5 2.5 0 0 1 20.5 9.500v7.500A2.500 2.500 0 0 1 18 19.500H6A2.500 2.500 0 0 1 3.500 17z"/>', cheque: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M6.500 10h6M6.500 14h3.500M14 14.500c1-1.500 1.800-1.500 2 0s1 .800 1.800-.300"/>' });
+P.people4 = P.users; PF.people4 = PF.book;
+Object.assign(PF, { home: '<path d="M12 3.200 3.200 10.500V20A1 1 0 0 0 4.200 21h5v-6h5.600v6h5a1 1 0 0 0 1-1v-9.500z"/>', more4: '<path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 13.300a1.300 1.300 0 1 1 0-2.600 1.300 1.300 0 0 1 0 2.600zm4 0a1.300 1.300 0 1 1 0-2.600 1.300 1.300 0 0 1 0 2.600zm4 0a1.300 1.300 0 1 1 0-2.600 1.300 1.300 0 0 1 0 2.600z"/>', folder4: '<path d="M3 7a3 3 0 0 1 3-3h3.600l2.200 2.500H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/>' });
+{ /* ترتيب الشاشات: التبويبات الأول وبعدها اللي جوّاها (عشان اتجاه الحركة) */
+  const old = Object.fromEntries(VIEWS.map(v => [v.id, v])), nm = (id, ar) => ({ ...old[id], ar });
+  VIEWS.splice(0, VIEWS.length, { id: 'home', ar: 'الرئيسية', ic: 'home' }, nm('journal', 'الحركات'), { id: 'files', ar: 'الملفات', ic: 'folder4' }, { ...nm('book', 'الناس'), ic: 'people4' }, { id: 'more', ar: 'المزيد', ic: 'more4' },
+    old.analytics, old.statements, old.ledger, nm('compass', 'السيولة'), old.tax, old.stock, old.prefs, old.chat);
+}
+for (const k of Object.keys(PARENT_VIEW)) delete PARENT_VIEW[k];
+Object.assign(PARENT_VIEW, { chat: 'home', analytics: 'more', statements: 'more', ledger: 'more', compass: 'more', tax: 'more', stock: 'more', prefs: 'more', files: 'more', journal: 'more' });
+function buildNav() {
+  const r = role4(); MOB_TABS.splice(0, MOB_TABS.length, ...TABS4[r]);
+  const pick = l => l.map(id => VIEWS.find(v => v.id === id)).filter(Boolean);
+  const rn = $('#railNav'), tb = $('#tabbar');
+  if (rn) rn.innerHTML = '<span class="rail-ind" aria-hidden="true"></span>' + navHTML(pick(RAIL4[r]), '');
+  if (tb) tb.innerHTML = '<span class="tab-ind" aria-hidden="true"></span>' + navHTML(pick(TABS4[r]), 'tab');
+  root.dataset.role = r;
+  const at = $('#askTxt'); if (at) at.textContent = r === 'secretary' ? 'اكتب، أو اطلب فاتورة وخطاب…' : 'اكتب أو قول أي حاجة…';
+}
+const _initNav4 = initNav;
+initNav = function () { _initNav4(); buildNav(); };
+function setRole(r) { S.settings.role = r; save(); buildNav(); navStack = [curView === 'chat' ? 'home' : curView]; syncNav(); renderWork(); renderChat(); haptic('tick'); }
+
+/* ---------- التنقل: الرجوع بيرجّعك للمكان اللي جيت منه ---------- */
+let navStack = ['home'];
+const isRoot4 = v => isDesk() ? RAIL4[role4()].includes(v) : MOB_TABS.includes(v);
+function trail4(v) { const out = [v]; let x = v, k = 0; while (!isRoot4(x) && PARENT_VIEW[x] && k++ < 4) { x = PARENT_VIEW[x]; out.unshift(x); } return out; }
+function noteNav(v) {
+  if (isRoot4(v) && v !== 'chat') { navStack = [v]; return; }
+  const i = navStack.indexOf(v); if (i >= 0) { navStack.length = i + 1; return; }
+  if (!booted || !navStack.length) { navStack = trail4(v); return; }
+  navStack.push(v); if (navStack.length > 8) navStack.splice(1, 1);
+}
+const backTo = () => navStack.length > 1 ? navStack[navStack.length - 2] : null;
+const _setView4 = setView;
+setView = function (v, opts = {}) {
+  if (v === 'chat' && isDesk()) { openSide(true); return; }
+  if (!VIEWS.some(x => x.id === v)) v = 'home';
+  noteNav(v); _setView4(v, opts);
+};
+function back4() { const t = backTo(); if (t) setView(t); else if (curView !== 'home') setView('home'); }
+document.addEventListener('click', e => {
+  if (!e.target.closest('#navBack')) return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  if (S.ui.wview === 'prefs' && setStack.length > 1) popPage(); else back4();
+}, true);
+/* زرار الرجوع بتاع الموبايل: يرجّع شاشة بدل ما يقفل التطبيق */
+let histOn = false;
+const _core4 = setViewCore;
+setViewCore = function (v, opts) {
+  _core4(v, opts);
+  root.classList.toggle('no-ask', v === 'prefs' || v === 'chat');
+  if (booted && !isDesk() && !histOn && v !== 'home') { try { history.pushState({ d: 1 }, '', '#' + v); histOn = true; } catch (e) { /* ignore */ } }
+};
+addEventListener('popstate', () => {
+  if (isDesk() || !histOn) return; histOn = false;
+  const again = () => { try { history.pushState({ d: 1 }, '', '#' + curView); histOn = true; } catch (e) { /* ignore */ } };
+  if (dlg.open) { dlg.close(); again(); return; }
+  if ($('#ws.in')) { closeWS(); again(); return; }
+  if (curView === 'prefs' && setStack.length > 1) { popPage(); again(); return; }
+  if (curView === 'home') { history.back(); return; }
+  back4(); if (curView !== 'home') again();
+});
+const _syncNav4 = syncNav;
+syncNav = function () {
+  _syncNav4();
+  let w = S.ui.wview || 'home'; const R = RAIL4[role4()];
+  if (!R.includes(w)) w = [...navStack].reverse().find(x => R.includes(x)) || PARENT_VIEW[w] || 'home';
+  $$('#railNav [data-go]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.go === w)));
+  if (!MOB_TABS.includes(curView)) { const t = [...navStack].reverse().find(x => MOB_TABS.includes(x)) || 'home'; $$('#tabbar [data-go]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.go === t))); }
+  moveInd();
+};
+const _renderWork4 = renderWork;
+renderWork = function () {
+  const v = S.ui.wview || (S.ui.wview = 'home');
+  _renderWork4();
+  if (v === 'home') { SUB.home = ''; $('#wTitle').textContent = $('#wTitleS').textContent = 'النهارده'; const sub = $('#wSub'); sub.textContent = new Intl.DateTimeFormat(dfTime.resolvedOptions().locale, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date()); sub.hidden = false; renderHome(); }
+  else if (v === 'more') renderMore();
+  else if (v === 'files') renderFiles();
+  const nested = v === 'prefs' && setStack.length > 1, t = backTo(), nb = $('#navBack');
+  nb.hidden = !(nested || (t && !isRoot4(v)));
+  if (!nested && t && !isRoot4(v)) $('#navBackTxt').textContent = t === 'chat' ? 'المحادثة' : (VIEWS.find(x => x.id === t) || {}).ar || 'رجوع';
+  root.classList.toggle('no-ask', v === 'prefs' || curView === 'chat');
+  if (['home', 'more', 'files'].includes(v)) fillIcons($('#work'));
+};
+Object.assign(SUB, { more: '', files: '', journal: '', book: '' });
+
+/* ---------- الكمبيوتر: عمود شغل عريض، والمحادثة على الجنب لما تحتاجها ---------- */
+function openSide(on, focus = true) {
+  const was = app.classList.contains('chat-open');
+  app.classList.toggle('chat-open', on); S.ui.chatOpen = on; save();
+  if (on) { scrollChat(); if (focus) input.focus({ preventScroll: true }); }
+  if (was !== on && ['analytics', 'compass'].includes(S.ui.wview)) renderWork();
+}
+mqDesk.addEventListener('change', () => {
+  if (isDesk()) { if (curView === 'chat') { curView = S.ui.wview || 'home'; app.dataset.view = curView; app.classList.add('chat-open'); } }
+  else { app.classList.remove('chat-open'); curView = S.ui.wview || 'home'; app.dataset.view = curView; }
+  navStack = trail4(curView); syncNav(); renderWork();
+});
+function askOpen(mic) {
+  setView('chat', { instant: true }); input.focus({ preventScroll: true });
+  if (mic && typeof SR !== 'undefined' && SR && !rec) startRec();
+}
+function startView4() { const sv = S.settings.startView; return !isDesk() && (sv === 'chat' || sv === 'book') ? sv : sv === 'book' ? 'book' : 'home'; }
+
+/* ---------- وصف العملية بكلام عادي ---------- */
+const shortAcc = a => String(a || '').replace(/^مصروف(?:ات)?\s+/, '').replace(/^إيرادات\s+/, '');
+const CONTRA = /^مردودات|مسموح/;
+function opInfo(lines, kind, party) {
+  const L = (lines || []).map(l => ({ a: l.account, t: l.type || classify(l.account), d: toNum(l.debit) || 0, c: toNum(l.credit) || 0 })).filter(l => l.a && (l.d || l.c));
+  const cash = l => isCashAcc(l.a, l.t), cogsD = sum(L.filter(l => l.a === COGS), l => l.d), cogsC = sum(L.filter(l => l.a === COGS), l => l.c);
+  const amt = r2(sum(L, l => l.d) - cogsD - cogsC);
+  const has = (f) => L.some(f), rev = L.find(l => l.t === 'revenue' && l.c && !CONTRA.test(l.a)), exp = L.filter(l => l.t === 'expense' && l.d && l.a !== COGS && !CONTRA.test(l.a));
+  let k = 'حركة', dir = 'mv';
+  if (kind === 'chqdone') { k = 'شيك اتقفل'; dir = has(l => cash(l) && l.d) ? 'in' : 'out'; }
+  else if (kind === 'chqbad') { k = 'شيك مرفوض'; }
+  else if (has(l => /^مردودات المبيعات/.test(l.a) && l.d)) { k = 'مرتجع بيع'; dir = 'out'; }
+  else if (rev) { k = rev.a === SALES ? 'بيع' : rev.a === SERV ? 'خدمة' : shortAcc(rev.a) || 'إيراد'; dir = 'in'; }
+  else if (has(l => l.a === INV && l.d) && !cogsC) { k = 'شراء بضاعة'; dir = 'out'; }
+  else if (has(l => l.a === INV && l.c) && !cogsD) { k = 'مرتجع شراء'; dir = 'in'; }
+  else if (has(l => l.a === AR && l.c)) { k = 'تحصيل'; dir = 'in'; }
+  else if (has(l => l.a === AP && l.d)) { k = 'سداد لمورد'; dir = 'out'; }
+  else if (exp.length) { k = exp.length === 1 ? shortAcc(exp[0].a) : 'مصاريف'; dir = has(l => cash(l) && l.c) || has(l => l.c && l.t === 'liability') ? 'out' : 'mv'; }
+  else if (has(l => l.a === DRAW && l.d)) { k = 'مسحوبات شخصية'; dir = 'out'; }
+  else if (has(l => l.a === CAP && l.c)) { k = 'رأس مال'; dir = 'in'; }
+  else if (has(l => l.a === LOAN && l.c)) { k = 'قرض'; dir = 'in'; }
+  else if (has(l => l.a === LOAN && l.d)) { k = 'سداد قرض'; dir = 'out'; }
+  else if (has(l => l.a === ADV && l.d)) { k = 'سلفة'; dir = 'out'; }
+  else if (has(l => l.a === FA && l.d)) { k = 'أجهزة ومعدات'; dir = 'out'; }
+  else if (L.length && L.every(cash)) { k = 'نقل فلوس'; }
+  else { const m = L.find(l => !cash(l)); if (m) k = shortAcc(m.a); dir = has(l => cash(l) && l.d) ? 'in' : has(l => cash(l) && l.c) ? 'out' : 'mv'; }
+  const who = party || '', rows = [];
+  const push = (txt, v, cls = '') => { if (v > 0.004) rows.push([txt, r2(v), cls]); };
+  for (const l of L) {
+    if (l.a === CASH) l.d ? push('دخل الدرج', l.d, 'pos') : push('خرج من الدرج', l.c);
+    else if (cash(l)) { const nm = l.a === BANK ? 'البنك' : l.a; l.d ? push('دخل ' + nm, l.d, 'pos') : push('خرج من ' + nm, l.c); }
+    else if (l.a === AR) l.d ? push(`على ${who || 'الزبون'}`, l.d, 'due') : push(`اتخصم من اللي على ${who || 'الزبون'}`, l.c);
+    else if (l.a === AP) l.c ? push(`عليك لـ ${who || 'المورد'}`, l.c, 'due') : push(`اتخصم من اللي عليك لـ ${who || 'المورد'}`, l.d);
+    else if (l.a === NRV) l.d ? push(`شيك من ${who || 'الزبون'}`, l.d, 'pos') : 0;
+    else if (l.a === NPY) l.c ? push(`شيك لـ ${who || 'المورد'}`, l.c, 'due') : 0;
+    else if (l.a === COGS && l.d) push('تكلفة البضاعة', l.d, 'dim');
+    else if (/ضريب/.test(l.a) && l.t !== 'expense') push('ضريبة القيمة المضافة', l.d || l.c, 'dim');
+    else if (exp.length > 1 && l.t === 'expense' && l.d) push(shortAcc(l.a), l.d);
+    else if (l.t === 'expense' && l.d && rev) push(shortAcc(l.a), l.d, 'dim');
+    else if (k === 'حركة') push(l.a, l.d || l.c);
+  }
+  /* ملخص في سطر: «من الدرج»، «نصها في الدرج والباقي على محمد» */
+  const f = [];
+  for (const l of L) {
+    const nm = l.a === CASH ? 'الدرج' : l.a === BANK ? 'البنك' : l.a;
+    if (cash(l)) f.push([l.d ? 'في ' + nm : 'من ' + nm, l.d || l.c]);
+    else if (l.a === AR) f.push([l.d ? `على ${who || 'الزبون'}` : (who ? 'من ' + who : ''), l.d || l.c, !l.d]);
+    else if (l.a === AP) f.push([l.c ? `عليك لـ ${who || 'المورد'}` : (who ? 'لـ ' + who : ''), l.c || l.d, !l.c]);
+    else if ((l.a === NRV && l.d) || (l.a === NPY && l.c)) f.push(['بشيك', l.d || l.c]);
+  }
+  const main = f.filter(x => x[0] && !x[2]), side = f.filter(x => x[0] && x[2]).map(x => x[0]);
+  const flow = L.every(cash) ? `${(f.find(x => /^من/.test(x[0])) || [''])[0]} لـ${(f.find(x => /^في/.test(x[0])) || ['', ''])[0].replace(/^في ال/, 'ل')}`.replace('لـلل', 'لل').replace('لـل', 'لل') : (main.length > 1 ? main.map(x => `${money(x[1], { dec: false })} ${x[0]}`).join(' و') : (main[0] || [''])[0]) + (side.length ? (main.length ? ' · ' : '') + side.join(' ') : '');
+  return { k, dir, amt, rows, flow };
+}
+const entInfo = e => opInfo(e.lines, e.kind, e.party || partyOf4(e));
+const partyOf4 = e => (/ - ([^-()]{2,40}?)(?: \(بشيك\))?$/.exec(e.description || '') || [])[1] || '';
+const dayWord = d => { const n = daysBetween(d, today()); return n === 0 ? 'النهارده' : n === 1 ? 'امبارح' : n === -1 ? 'بكرة' : fmtShort(d); };
+const daysAr = n => n === 1 ? 'يوم' : n === 2 ? 'يومين' : n < 11 ? `${dg(n)} أيام` : `${dg(n)} يوم`;
+
+/* ---------- كارت العملية المختصر ---------- */
+const jeTable4 = lines => { const L = lines.filter(l => l.account && (toNum(l.debit) || toNum(l.credit))), rows = [...L.filter(l => toNum(l.debit)), ...L.filter(l => toNum(l.credit))]; return `<table class="tbl t4"><thead><tr><th>الحساب</th><th class="n">مدين</th><th class="n">دائن</th></tr></thead><tbody>${rows.map(l => `<tr><td class="${toNum(l.credit) ? 'cr-acc' : ''}">${toNum(l.credit) ? 'إلى ح/ ' : 'من ح/ '}${esc(l.account)}</td><td class="n">${toNum(l.debit) ? money(toNum(l.debit)) : ''}</td><td class="n">${toNum(l.credit) ? money(toNum(l.credit)) : ''}</td></tr>`).join('')}</tbody></table>`; };
+function warnText4(p) {
+  if (p.meta && p.meta.warnText) return p.meta.warnText;
+  const parts = String(p.draft.explanation || '').split(/(?=⚠️|✏️|🧠)/).slice(1).map(x => x.replace(/^(?:⚠️|✏️|🧠)\s*/, '').trim()).filter(Boolean);
+  return parts.length ? parts.join(' ').slice(0, 220) : 'فيه حاجة في كلامك مش متأكد منها، راجعها قبل الحفظ.';
+}
+const canUndo4 = e => e && Date.now() - (e.createdAt || 0) < 864e5;
+const _slip4 = slipHTML;
+slipHTML = function (m, pi) {
+  const p = m.proposals[pi], d = p.draft, at = `data-mid="${m.id}" data-pi="${pi}"`;
+  if (m.id === 'ed') return _slip4(m, pi);
+  if (p.status === 'saved') {
+    const e = entryById(p.entryId);
+    if (!e) return `<div class="slip saved s4 gone" ${at}><span class="s4-ok">${ic('x')}</span><span class="s4-tx"><b>${esc(d.description)}</b><small>اتمسحت من الحركات</small></span></div>`;
+    const I = entInfo(e);
+    return `<div class="slip saved s4" ${at}><button type="button" class="s4-main" data-act="open4" aria-label="افتح ${esc(e.description)}"><span class="s4-ok">${ic('check')}</span><span class="s4-tx"><b>${esc(e.description)}</b><small>${/^\d|^[٠-٩]/.test(I.flow) ? '' : `<span class="num">${money(I.amt, { dec: false })}</span> `}${esc(I.flow)}</small></span></button>${canUndo4(e) ? '<button type="button" class="btn plain sm" data-act="undo4">تراجع</button>' : ''}</div>`;
+  }
+  if (p.status === 'dismissed') return `<div class="slip dismissed s4 gone" ${at}><span class="s4-tx"><b>${esc(d.description)}</b><small>ما اتسجّلتش</small></span><button type="button" class="btn plain sm" data-act="undis4">رجّعها</button></div>`;
+  if (p.full) return _slip4(m, pi).replace('<span class="slip-no">قيد مقترح</span>', '<span class="slip-no">تعديل قبل الحفظ</span>').replace('>حفظ القيد<', '>حفظ<');
+  const party = (p.meta && p.meta.party) || partyOf4(d), kind = p.meta && p.meta.kind, I = opInfo(d.lines, kind, party), t = draftTotals(d), ok = Math.abs(t.d - t.c) < 0.005 && t.d > 0;
+  const items = (p.meta && p.meta.items || []).map(x => { const it = itemById(x.id); return it ? `${dg(Math.abs(x.q))} ${it.unit && it.unit !== 'قطعة' ? it.unit + ' ' : ''}${it.name}` : ''; }).filter(Boolean);
+  const chq = /^chq(?:in|out)$/.test(kind || '') || (p.meta && p.meta.chqAsk), r = role4();
+  const steps = S.settings.showThink !== false ? (() => { try { return thinkSteps(p); } catch (e) { return []; } })() : [];
+  const why = String(d.explanation || '').split(/⚠️|✏️|🧠/)[0].trim();
+  return `<div class="slip c4 ${I.dir}" ${at}>
+    <button type="button" class="c4-x" data-act="dismiss" aria-label="تجاهل">${ic('x')}</button>
+    <div class="c4-k">${esc(I.k)} · ${esc(dayWord(d.date))}</div>
+    <div class="c4-amt"><span class="num" data-tot="amt">${money(I.amt, { dec: false })}</span><small>${esc(cur())}</small></div>
+    ${items.length ? `<div class="c4-items">${esc(items.join('، '))}</div>` : ''}
+    ${p.warn ? `<p class="c4-warn" role="note">${ic('info')}<span>${esc(warnText4(p))}</span></p>` : ''}
+    <div class="c4-rows">${I.rows.map(([a, v, c]) => `<div class="row ${c}"><span>${esc(a)}</span><b class="num">${money(v, { dec: false })}</b></div>`).join('')}${p.meta && p.meta.due && !chq ? `<div class="row dim"><span>ميعاد الدفع</span><b>${esc(fmtShort(p.meta.due))}</b></div>` : ''}${chq ? `<label class="row"><span>ميعاد الشيك</span><input type="date" class="c4-date" data-chq value="${esc((p.meta && p.meta.due) || '')}"></label>` : ''}</div>
+    <div class="c4-acts"><button type="button" class="btn primary" data-act="save"${ok ? '' : ' disabled'}>حفظ</button><button type="button" class="btn" data-act="full4">تعديل</button></div>
+    ${r === 'secretary' ? '' : `<details class="c4-je"${r === 'accountant' ? ' open' : ''}><summary>عرض القيد (مدين ودائن)</summary>${jeTable4(d.lines)}${why ? `<p class="c4-why">${esc(why)}</p>` : ''}${steps.length ? `<details class="c4-think"><summary>فكّرت كده</summary><ol>${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>` : ''}</details>`}
+  </div>`;
+};
+msgHTML = function (m) {
+  let h = _mh3(m);
+  const pend = m && m.role === 'bot' && m.proposals ? m.proposals.filter(p => p.status === 'pending' && !p.warn && !p.full).length : 0;
+  if (pend > 1) h = h.replace(/<div class="meta">(?![\s\S]*<div class="meta">)/, `<button type="button" class="btn all4" data-all4="${m.id}">${ic('check')}احفظ الـ ${dg(pend)} مع بعض</button><div class="meta">`);
+  return h;
+};
+/* الشيك: لو غيّرت الميعاد، القيد بيتظبط لوحده */
+function setChqDue(p, due) {
+  const d = p.draft, inn = d.lines.some(l => (l.account === BANK || l.account === NRV) && toNum(l.debit)), later = due && due > d.date;
+  for (const l of d.lines) if (l.account === BANK || l.account === NRV || l.account === NPY) { l.account = later ? (inn ? NRV : NPY) : BANK; l.type = classify(l.account); }
+  p.meta = { ...(p.meta || {}), chqAsk: true, party: (p.meta && p.meta.party) || partyOf4(d) || undefined };
+  if (later) { p.meta.kind = inn ? 'chqin' : 'chqout'; p.meta.due = due; } else { delete p.meta.kind; delete p.meta.due; }
+  delete p.meta.warnText; p.warn = false; p.orig = d.lines.filter(l => !isCashAcc(l.account, l.type)).map(l => l.account);
+  d.explanation = later ? `الشيك ميعاده ${fmtDate(due)}، فاتسجّل «${inn ? NRV : NPY}» لحد ما يتقفل.` : 'الشيك اتصرف في يومه، فاتسجّل في البنك على طول.';
+}
+msgsEl.addEventListener('change', e => {
+  if (!e.target.matches('[data-chq]')) return;
+  const s = e.target.closest('.slip'), m = findMsg(s.dataset.mid), p = m && m.proposals[+s.dataset.pi]; if (!p) return;
+  setChqDue(p, e.target.value); save(); rerenderSlip(m, +s.dataset.pi); fillIcons(msgsEl);
+});
+msgsEl.addEventListener('click', e => {
+  const all = e.target.closest('[data-all4]');
+  if (all) { const m = findMsg(all.dataset.all4); if (!m) return; m.proposals.forEach((p, i) => { if (p.status === 'pending' && !p.warn && !p.full) saveProposal(m, i); }); setTimeout(() => { rerenderMsg(m.id); fillIcons(msgsEl); }, motionOK() ? 700 : 0); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return; const act = b.dataset.act; if (!/4$/.test(act)) return;
+  const s = b.closest('.slip'), m = s && findMsg(s.dataset.mid), pi = s && +s.dataset.pi, p = m && m.proposals[pi]; if (!p) return;
+  if (act === 'full4') { p.full = true; save(); rerenderSlip(m, pi); }
+  else if (act === 'undis4') { p.status = 'pending'; save(); rerenderSlip(m, pi); }
+  else if (act === 'open4') entryMenu(p.entryId, null, b);
+  else if (act === 'undo4') { if (undoEntry(p.entryId)) { p.status = 'pending'; delete p.entryId; save(); rerenderMsg(m.id); haptic('tick'); toast('اترجعت. لسه مش متسجّلة', { icon: 'restore', ms: 2400 }); } }
+  fillIcons(msgsEl);
+});
+
+/* ---------- الحركات: سطر لكل عملية ---------- */
+const jOpen = new Set();
+const jMore4 = e => { const t = lineTotals(e.lines), bad = Math.abs(t.d - t.c) > 0.01; return `<div class="j4-more">${role4() === 'secretary' ? '' : jeTable4(e.lines)}${bad ? '<p class="status bad">غير متوازن</p>' : ''}${e.note ? `<p class="j4-note">«${esc(e.note)}»</p>` : ''}<div class="j4-foot"><span class="src"><bdi class="mono">${esc(e.id)}</bdi>${e.reference ? ` · <bdi>${esc(e.reference)}</bdi>` : ''}</span><button type="button" class="btn sm" data-jact="edit">تعديل</button><button type="button" class="btn sm danger" data-jact="del">حذف</button><button type="button" class="btn sm ghost icon" data-jact="menu" aria-label="خيارات ${esc(e.id)}">${ic('more')}</button></div></div>`; };
+const J_IC = { in: 'arrowdown', out: 'arrowup', mv: 'swap4' };
+P.swap4 = '<path d="M7 7h12l-3.500-3.500M17 17H5l3.500 3.500"/>';
+function rowHTML4(e, stat) {
+  const I = entInfo(e), tot = I.amt || lineTotals(e.lines).d;
+  return `<span class="j4-ic ${I.dir}">${ic(J_IC[I.dir])}</span><span class="j4-tx"><b>${esc(e.description)}</b><small>${esc([dayWord(e.date), I.flow].filter(Boolean).join(' · '))}</small></span><span class="j4-amt ${I.dir}"><span class="num">${I.dir === 'in' ? '+' : ''}${money(tot, { dec: false })}</span></span>`;
+}
+jeHTML = function (e) {
+  const on = jOpen.has(e.id) || (S.ui.jAll && !jOpen.has('-' + e.id));
+  return `<div class="je-wrap w4" data-id="${esc(e.id)}"><div class="je-actions"><button type="button" class="a-edit" data-jact="edit" tabindex="-1">${ic('edit')}تعديل</button><button type="button" class="a-del" data-jact="del" tabindex="-1">${ic('trash')}حذف</button></div>
+  <article class="je j4${on ? ' on' : ''}" data-id="${esc(e.id)}"><div class="j4-h" role="button" tabindex="0" aria-expanded="${on}" data-jx>${rowHTML4(e)}</div>${on ? jMore4(e) : ''}</article></div>`;
+};
+renderJournal = function () {
+  const q = akey($('#jSearch').value || ''), f = S.ui.jf || 'all', box = $('#jList');
+  $$('#jFilters .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.f === f)));
+  let list = S.entries.slice().sort((a, b) => byDate(b, a));
+  if (f === 'revenue') list = list.filter(e => e.lines.some(l => l.type === 'revenue'));
+  if (f === 'expense') list = list.filter(e => e.lines.some(l => l.type === 'expense' && l.account !== COGS));
+  if (f === 'cash') list = list.filter(e => e.lines.some(l => l.is_cash));
+  if (q) list = list.filter(e => akey([e.id, e.description, e.reference, e.note || '', e.party || '', ...e.lines.map(l => l.account), ...e.lines.map(l => String(l.debit || l.credit))].join(' ')).includes(q));
+  $('#jCount').textContent = S.entries.length ? (list.length === S.entries.length ? `${dg(list.length)} حركة` : dg(`${list.length} من ${S.entries.length}`)) : '';
+  $('#jTools').hidden = !S.entries.length;
+  if (!S.entries.length) { box.innerHTML = emptyHTML('journal', 'لسه مفيش حركات', 'أي عملية تحفظها هتظهر هنا في سطر، الأحدث الأول.', goChatBtn); return; }
+  if (!list.length) { box.innerHTML = emptyHTML('search', 'مفيش نتايج', 'جرّب كلمة تانية أو شيل الفلتر.'); return; }
+  const show = list.slice(0, jLimit), g = new Map(); for (const e of show) { const k = e.date.slice(0, 7); if (!g.has(k)) g.set(k, []); g.get(k).push(e); }
+  box.innerHTML = [...g].map(([k, es]) => `<section class="j4-g"><h2>${esc(dfMonth.format(parseYmd(k + '-01')))}</h2><div class="j4-card">${es.map(jeHTML).join('')}</div></section>`).join('') + (list.length > jLimit ? `<button type="button" class="btn more" id="jMore">اعرض ${dg(Math.min(40, list.length - jLimit))} كمان</button>` : '');
+};
+let jTap = null;
+jList.addEventListener('pointerdown', e => { jTap = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
+const jToggle = h => {
+  const w = h.closest('.je-wrap'), id = w.dataset.id, a = $('.je', w), on = !a.classList.contains('on'); a.classList.toggle('on', on); h.setAttribute('aria-expanded', String(on));
+  if (S.ui.jAll) { if (on) jOpen.delete('-' + id); else jOpen.add('-' + id); } else if (on) jOpen.add(id); else jOpen.delete(id);
+  const ex = $('.j4-more', a); if (!on) { ex && ex.remove(); } else if (!ex) { const e = entryById(id); if (e) { a.insertAdjacentHTML('beforeend', jMore4(e)); fillIcons(a); } } haptic('tick');
+};
+jList.addEventListener('click', e => {
+  const h = e.target.closest('[data-jx]'); if (!h) return; const j = jTap; jTap = null;
+  if (h.closest('.je-wrap').classList.contains('open') || (j && (Math.abs(e.clientX - j.x) > 8 || Math.abs(e.clientY - j.y) > 8 || performance.now() - j.t > 480))) return;
+  jToggle(h);
+}, true);
+jList.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-jx]')) { e.preventDefault(); jToggle(e.target); } });
+$('#jTools').addEventListener('click', () => actionSheet({ title: 'الحركات', actions: [{ label: S.ui.jAll ? 'اقفل تفاصيل القيود' : 'افتح تفاصيل كل القيود', fn: () => { S.ui.jAll = !S.ui.jAll; jOpen.clear(); save(); renderWork(); } }, { label: 'استيراد من Excel', fn: () => $('#jImport').click() }, { label: 'تصدير Excel', fn: () => $('#jExport').click() }] }));
+
+/* ---------- الرئيسية: اللي في الدرج واللي محتاج منك ---------- */
+const FEM = /^(?:شركه|شركة|مدام|الحاجه|الحاجة|حاجه|حاجة|استاذه|أستاذة|الاستاذه|الأستاذة|انسه|آنسة|دكتوره|دكتورة|مهندسه|مهندسة|مؤسسه|مؤسسة|صيدليه|صيدلية|مكتبه|مكتبة|عياده|عيادة|مدرسه|مدرسة|سوبرماركت|ام|أم)(?:\s|$)/;
+const fem = n => FEM.test(clean(n || ''));
+const offKey = id => (S.ui.off4 || {})[id];
+const setOff = (id, until) => { S.ui.off4 = { ...(S.ui.off4 || {}), [id]: until }; for (const k of Object.keys(S.ui.off4)) if (S.ui.off4[k] < today()) delete S.ui.off4[k]; save(); renderWork(); };
+function recurModel() {
+  const td = today(), mon = k => addMonths(td.slice(0, 8) + '01', -k).slice(0, 7), months = [0, 1, 2, 3].map(mon), by = new Map();
+  for (const e of S.entries) {
+    const mo = e.date.slice(0, 7); if (!months.includes(mo)) continue;
+    const out = e.lines.filter(l => l.credit > 0 && isCashAcc(l.account, l.type)), ex = e.lines.filter(l => l.debit > 0 && l.type === 'expense' && l.account !== COGS);
+    if (out.length !== 1 || ex.length !== 1 || e.lines.length !== 2) continue;
+    const r = by.get(ex[0].account) || new Map(), m = r.get(mo) || []; m.push({ e, amt: ex[0].debit, day: +e.date.slice(8), pay: out[0].account }); r.set(mo, m); by.set(ex[0].account, r);
+  }
+  const res = [];
+  for (const [acc, r] of by) {
+    if (r.has(months[0])) continue; const past = [...r].filter(([mo]) => mo !== months[0]);
+    if (past.length < 2 || !r.has(months[1]) || past.some(([, l]) => l.length > 1)) continue;
+    const L = past.sort((a, b) => b[0].localeCompare(a[0])).map(([, l]) => l[0]), day = Math.round(median(L.map(x => x.day)));
+    const last = new Date(+td.slice(0, 4), +td.slice(5, 7), 0).getDate(); if (+td.slice(8) < Math.min(day, last) - 1) continue;
+    res.push({ acc, amt: L[0].amt, same: L.every(x => Math.abs(x.amt - L[0].amt) < 0.01), day, last: L[0] });
+  }
+  return res.sort((a, b) => b.amt - a.amt);
+}
+function postRecur(acc) {
+  const r = recurModel().find(x => x.acc === acc); if (!r) return;
+  const go = amt => {
+    if (!(amt > 0)) { toast('اكتب المبلغ', { type: 'err' }); return; } if (isLocked(today())) { lockMsg(); return; }
+    const e = normalize({ date: today(), description: r.last.e.description, party: r.last.e.party, source: 'manual', explanation: 'مصروف بيتكرر كل شهر.', lines: [{ account: acc, debit: amt, credit: 0 }, { account: r.last.pay, debit: 0, credit: amt }] });
+    postEntry(e); save(); refreshAll(); haptic('success'); sound('success');
+    toast(`${money(amt, { dec: false })} ${entInfo(e).flow}`, { title: `اتسجّل ${shortAcc(acc)}`, ms: 6500, action: { label: 'تراجع', fn: () => undoEntry(e.id) } });
+  };
+  if (r.same) go(r.amt);
+  else alertBox({ title: `${shortAcc(acc)} الشهر ده كام؟`, text: `الشهر اللي فات كان ${money(r.amt, { dec: false })}.`, input: { label: 'المبلغ', placeholder: money(r.amt, { dec: false }) }, buttons: [{ label: 'إلغاء' }, { label: 'سجّله', cls: 'pref', fn: v => go(toNum(numify(fold(v || ''))) || (clean(v || '') ? 0 : r.amt)) }] });
+}
+function needsModel() {
+  const N = [], td = today(), add = o => { if (!(offKey(o.id) >= td)) N.push(o); };
+  for (const c of openCheques()) {
+    const n = daysBetween(td, c.due); if (n > 2) break;
+    add({ id: 'chq:' + c.e.id, pri: n < 0 ? 0 : 1, icon: 'cheque', color: c.side === 'in' ? 'green' : 'orange', t: c.party || (c.side === 'in' ? 'شيك من زبون' : 'شيك لمورد'), s: (c.side === 'in' ? 'شيك ' : 'شيك عليك ') + (n < 0 ? `فات ميعاده بـ ${daysAr(-n)}` : n === 0 ? 'يستحق النهارده' : n === 1 ? 'يستحق بكرة' : 'يستحق بعد بكرة'), late: n < 0, amt: c.amt, b: c.side === 'in' ? 'حصّلته' : 'اتصرف', act: 'chq', k: c.e.id });
+  }
+  const late = [...partyBook().values()].filter(p => p.name !== NONAME && isLate(p) && !(Date.now() - (p.info.reminded || 0) < 3 * 864e5) && !(offKey('late:' + p.key) >= td)).sort((a, b) => lateAmt(b) - lateAmt(a));
+  for (const p of late.slice(0, 3)) add({ id: 'late:' + p.key, pri: 2, icon: 'users', color: 'red', ava: p.name, t: p.name, s: `${fem(p.name) ? 'اتأخرت' : 'اتأخر'} ${daysAr(lateDays(p))}`, late: true, amt: lateAmt(p), b: fem(p.name) ? 'فكّرها' : 'فكّره', act: 'late', k: p.key });
+  if (late.length > 3) add({ id: 'latemore', pri: 3, icon: 'users', color: 'red', t: `و${dg(late.length - 3)} متأخرين كمان`, s: 'في الناس', amt: r2(sum(late.slice(3), lateAmt)), b: 'شوفهم', act: 'go', k: 'book' });
+  for (const r of recurModel().slice(0, 3)) add({ id: 'rec:' + r.acc, pri: 4, icon: 'calendar', color: 'indigo', t: shortAcc(r.acc), s: r.day <= 3 ? 'كل أول شهر' : `كل شهر يوم ${dg(r.day)}`, amt: r.amt, b: 'سجّله', act: 'rec', k: r.acc });
+  const wk = Date.now() - 7 * 864e5, pend = S.messages.filter(m => m.at > wk && m.proposals).reduce((n, m) => n + m.proposals.filter(p => p.status === 'pending').length, 0);
+  if (pend) add({ id: 'pend', pri: 1.5, icon: 'chat', color: 'blue', t: pend === 1 ? 'عملية مستنية تحفظها' : pend === 2 ? 'عمليتين مستنيين تحفظهم' : `${dg(pend)} عمليات مستنية تحفظها`, s: 'في المحادثة', b: 'راجع', act: 'go', k: 'chat' });
+  if (S.items.length && S.settings.lowStock) { const st = stockState(), low = S.items.filter(it => +it.min > 0 && (st.get(it.id) || { qty: 0 }).qty <= +it.min); if (low.length) add({ id: 'low', pri: 5, icon: 'box', color: 'orange', t: low.length === 1 ? `${low[0].name} قرب يخلص` : `${dg(low.length)} أصناف قربت تخلص`, s: low.length > 1 ? low.slice(0, 3).map(x => x.name).join('، ') : 'في المخزون', b: 'شوف', act: 'go', k: 'stock' }); }
+  const h = new Date().getHours(), st = S.settings;
+  if (+st.dayClose && h >= +st.dayClose && S.ui.dcSeen !== td && dayModel().n) add({ id: 'day', pri: 6, icon: 'moon', color: 'indigo', t: 'قفلة اليوم', s: 'بعت كام وكسبت كام', b: 'افتح', act: 'day' });
+  else if (st.nudge && S.entries.length > 2 && h >= 15 && S.ui.nudgeDay !== td && !S.entries.some(e => e.date === td)) add({ id: 'nudge', pri: 6, icon: 'edit', color: 'blue', t: 'ما سجّلتش حاجة النهارده', s: 'اكتبها قبل ما تتنسي', b: 'سجّل', act: 'go', k: 'chat' });
+  if (bkBannerHTML) add({ id: 'bk', pri: 7, icon: 'save', color: 'teal', t: 'نسخة احتياطية', s: S.lastBackup ? `آخر واحدة من ${daysAr(Math.floor((Date.now() - S.lastBackup) / 864e5))}` : 'لسه ما أخدتش ولا نسخة', b: 'خدها', act: 'bk' });
+  return N.sort((a, b) => a.pri - b.pri);
+}
+const needRow = n => `<div class="n4" data-need="${esc(n.id)}"><button type="button" class="n4-main" data-nopen="${esc(n.act)}" data-k="${esc(n.k || '')}">${n.ava ? avatarFor(n.ava) : tile(n.color, n.icon)}<span class="n4-tx"><b>${esc(n.t)}</b><small class="${n.late ? 'late' : ''}">${esc(n.s)}</small></span>${n.amt ? `<span class="n4-amt num">${money(n.amt, { dec: false })}</span>` : ''}</button><button type="button" class="btn n4-b" data-nact="${esc(n.act)}" data-k="${esc(n.k || '')}">${esc(n.b)}</button></div>`;
+const needsHTML = N => N.length ? `<section class="h4-card needs"><h2>محتاج منك ${N.length === 1 ? 'حاجة واحدة' : N.length === 2 ? 'حاجتين' : `${dg(N.length)} ${N.length < 11 ? 'حاجات' : 'حاجة'}`}</h2>${N.map(needRow).join('')}</section>` : `<section class="h4-card calm"><b>مفيش حاجة محتاجة منك النهارده 👌</b><small>الشيكات والمتأخرين والمصاريف الثابتة هتظهر هنا في ميعادها.</small></section>`;
+const recentHTML = n => { const L = S.entries.slice().sort((a, b) => byDate(b, a)).slice(0, n); return L.length ? `<section class="h4-card"><div class="h4-h"><h2>آخر الحركات</h2><button type="button" class="btn plain sm" data-go="journal">الكل</button></div>${L.map(e => `<button type="button" class="j4-h" data-ent="${esc(e.id)}">${rowHTML4(e)}</button>`).join('')}</section>` : ''; };
+const roleCard4 = () => `<section class="h4-card role4"><h2>بتستخدم دفتر كـ إيه؟</h2><p>الشاشة الرئيسية والتبويبات هتتظبط على شغلك، وتقدر تغيّرها من الإعدادات.</p><div class="r4-opts">${Object.entries(ROLES).map(([k, v]) => `<button type="button" class="btn" data-role4="${k}">${v}</button>`).join('')}</div></section>`;
+const QDOC = [['invoice', 'فاتورة'], ['quote', 'عرض سعر'], ['letter', 'خطاب'], ['receipt', 'إيصال'], ['statement', 'كشف حساب'], ['contract', 'عقد']];
+const qdocHTML = () => `<div class="q4">${QDOC.map(([k, t]) => `<button type="button" data-qdoc="${k}">${tile(DOCS[k].color, DOCS[k].icon)}<span>${t}</span></button>`).join('')}</div>`;
+const START4 = ['بعت بضاعة بـ 3500 كاش', 'دفعت إيجار المحل 5000 من البنك', 'استلمت شيك من محمد بـ 20000 يستحق آخر الشهر'];
+function renderHome() {
+  const box = $('#homeBody'); if (!box) return; const r = role4(), D = dayModel(), N = needsModel(), empty = !S.entries.length;
+  const drawer = cashOnly(today()), bank = r2(cashBalance(today()) - drawer);
+  let top = '';
+  if (r === 'secretary') top = `<section class="h4-card"><h2>اعمل ملف</h2>${qdocHTML()}</section>`;
+  else if (r === 'accountant') {
+    const mf = today().slice(0, 8) + '01', I = incomeStmt(mf, today());
+    top = `<section class="h4-hero"><span class="k">صافي ${I.N >= 0 ? 'ربح' : 'خسارة'} ${esc(dfMonth.format(parseYmd(mf)))}</span><b><span class="num">${money(Math.abs(I.N), { dec: false })}</span></b><span class="s">إيرادات <span class="num">${money(I.R, { dec: false })}</span> · تكلفة ومصروفات <span class="num">${money(r2(I.R - I.N), { dec: false })}</span></span></section>
+    <div class="q4 acc"><button type="button" data-st4="tb">${tile('blue', 'scale')}<span>الميزان</span></button><button type="button" data-st4="income">${tile('green', 'statements')}<span>قائمة الدخل</span></button><button type="button" data-go="ledger">${tile('teal', 'ledger')}<span>الأستاذ</span></button><button type="button" data-act2="bag">${tile('indigo', 'brief')}<span>الشنطة</span></button></div>`;
+  } else top = `<button type="button" class="h4-hero" data-act2="dayOpen"><span class="k">في الدرج</span><b><span class="num">${money(drawer, { dec: false })}</span></b><span class="s">${D.n ? `بعت <span class="num">${money(D.sales, { dec: false })}</span> · صرفت <span class="num">${money(D.exp, { dec: false })}</span>` : 'لسه مفيش حركة النهارده'}${bank ? ` · في البنك <span class="num">${money(bank, { dec: false })}</span>` : ''}</span></button>`;
+  const start = empty ? `<section class="h4-card start4"><h2>ابدأ من هنا</h2><p>اكتب اللي حصل زي ما بتحكيه، أو دوس على مثال:</p>${START4.map(s => `<button type="button" class="sug" data-start4="${esc(s)}"><span>${esc(s)}</span>${ic('send')}</button>`).join('')}</section>` : '';
+  const side = r === 'secretary' ? (S.docs.length ? `<section class="h4-card"><div class="h4-h"><h2>آخر الملفات</h2><button type="button" class="btn plain sm" data-go="files">الكل</button></div>${S.docs.slice(0, 4).map(d => docCardHTML(d)).join('')}</section>` : '') : isDesk() ? recentHTML(8) : '';
+  box.innerHTML = `<div class="h4-col">${top}${S.settings.role == null && !empty ? roleCard4() : ''}${empty ? start : needsHTML(N)}</div>${side ? `<div class="h4-col">${side}</div>` : ''}`;
+  box.classList.toggle('two', !!side); fillIcons(box);
+}
+document.addEventListener('click', e => {
+  const T = s => e.target.closest(s); let b;
+  if (T('#askOpen')) askOpen(); else if (T('#askMic')) askOpen(true);
+  else if (T('#chBack')) { if (isDesk()) openSide(false); else back4(); }
+  else if ((b = T('[data-start4]'))) { askOpen(); send(b.dataset.start4); }
+  else if ((b = T('[data-qdoc]'))) tplForm(b.dataset.qdoc, {});
+  else if ((b = T('[data-role4]'))) setRole(b.dataset.role4);
+  else if ((b = T('[data-st4]'))) { S.ui.st = b.dataset.st4; const t = $(`#stTabs [data-st="${b.dataset.st4}"]`); setView('statements'); if (t) setTimeout(() => t.click(), 0); }
+  else if ((b = T('[data-ent]'))) entryMenu(b.dataset.ent, null, b);
+  else if ((b = T('[data-chqs]'))) chequesSheet();
+  else if ((b = T('[data-chqo]'))) { dlg.close(); setTimeout(() => chequeMenu(b.dataset.chqo), 260); }
+  else if ((b = T('[data-nact]'))) needAct(b.dataset.nact, b.dataset.k);
+  else if ((b = T('[data-nopen]'))) needOpen(b.dataset.nopen, b.dataset.k);
+  else if ((b = T('[data-snap]'))) restoreSnap(b.dataset.snap);
+});
+function needAct(a, k) {
+  if (a === 'chq') settleCheque(k, 'done');
+  else if (a === 'late') { const p = partyByKey(k); if (p) { remindWA(p); renderWork(); } }
+  else if (a === 'rec') postRecur(k);
+  else if (a === 'day') { dayCloseSheet(); renderWork(); }
+  else if (a === 'bk') backupDialog();
+  else if (a === 'go') { if (k === 'chat') askOpen(); else { if (k === 'book') S.ui.bookSide = 'cust'; setView(k); } }
+}
+function needOpen(a, k) {
+  if (a === 'chq') chequeMenu(k);
+  else if (a === 'late') { const p = partyByKey(k); if (p) actionSheet({ title: p.name, text: `${money(lateAmt(p), { dec: false })} فات ميعادهم من ${daysAr(lateDays(p))}`, actions: [{ label: 'افتح الحساب', fn: () => openParty(k) }, { label: 'ابعت تذكير على واتساب', fn: () => needAct('late', k) }, { label: 'فكّرني بعد أسبوع', fn: () => setOff('late:' + k, addDays(today(), 6)) }] }); }
+  else if (a === 'rec') actionSheet({ title: shortAcc(k), text: 'بيتكرر كل شهر، ولسه ما اتسجّلش الشهر ده.', actions: [{ label: 'سجّله', fn: () => postRecur(k) }, { label: 'مش الشهر ده', fn: () => setOff('rec:' + k, addDays(addMonths(today().slice(0, 8) + '01', 1), -1)) }] });
+  else if (a === 'bk') actionSheet({ title: 'نسخة احتياطية', actions: [{ label: 'خد نسخة دلوقتي', fn: backupDialog }, { label: 'فكّرني بعد يومين', fn: () => { S.ui.bkSnooze = Date.now(); bkBannerHTML = ''; save(); renderWork(); } }] });
+  else needAct(a, k);
+}
+
+/* ---------- الشيكات ---------- */
+function chequeMenu(id) {
+  const c = openCheques().find(x => x.e.id === id); if (!c) return; const inn = c.side === 'in';
+  actionSheet({ title: `شيك ${inn ? 'من' : 'لـ'} ${c.party || NONAME}`, text: `${money(c.amt, { dec: false })} · ميعاده ${fmtDate(c.due)}`, actions: [{ label: inn ? 'حصّلته، دخل البنك' : 'اتصرف من البنك', fn: () => settleCheque(id, 'done') }, { label: inn ? 'اترفض' : 'رجع من غير صرف', destr: true, fn: () => settleCheque(id, 'bad') }, { label: 'غيّر الميعاد', fn: () => dueDialog(c.e) }, { label: 'افتح الحركة', fn: () => entryMenu(id) }] });
+}
+function dueDialog(e) {
+  openDialog({ title: 'ميعاد الشيك', body: `<label class="field"><span>الميعاد الجديد</span><input type="date" class="inp" id="dqIn" value="${esc(e.due || '')}"></label>`, foot: '<button type="button" class="btn" data-close>إلغاء</button><button type="button" class="btn primary" id="dqOk">حفظ</button>', onMount: d => { $('#dqOk', d).onclick = () => { const v = $('#dqIn', d).value; if (!validDate(v)) { toast('اختار تاريخ صح', { type: 'err' }); return; } e.due = v; invalidate(); save(); d.close(); refreshAll(); }; } });
+}
+function chequesSheet() {
+  const L = openCheques(), row = c => `<button type="button" class="set-row" data-chqo="${esc(c.e.id)}">${tile(c.side === 'in' ? 'green' : 'orange', 'cheque')}<span class="lbl">${esc(c.party || NONAME)}<small class="${c.due < today() ? 'neg' : ''}">${esc(fmtDate(c.due))}${c.due < today() ? ' · فات ميعاده' : ''}</small></span><span class="val num">${money(c.amt, { dec: false })}</span>${chev()}</button>`;
+  const g = (s, h) => { const l = L.filter(c => c.side === s); return l.length ? group(`${h} · ${money(sum(l, c => c.amt), { dec: false })}`, l.map(row).join('')) : ''; };
+  openDialog({ title: 'الشيكات', body: L.length ? g('in', 'شيكات ليك') + g('out', 'شيكات عليك') : `<div class="empty"><b>مفيش شيكات مفتوحة</b><p>قول «خدت شيك من محمد بـ 5000 يستحق 15 يناير» وهتلاقيه هنا، ودفتر هيفكّرك بيه قبلها بيومين.</p></div>`, onMount: d => fillIcons(d) });
+}
+const _renderBook4 = renderBook;
+renderBook = function () {
+  _renderBook4(); const box = $('#bookBody'), L = openCheques(); if (!box || !L.length) return;
+  $('.book-tools', box)?.insertAdjacentHTML('beforebegin', `<div class="list"><button type="button" class="set-row" data-chqs>${tile('green', 'cheque')}<span class="lbl">الشيكات المفتوحة<small>أقربها ${esc(fmtShort(L[0].due))}</small></span><span class="val num">${dg(L.length)}</span>${chev()}</button></div>`); fillIcons(box);
+};
+
+/* ---------- المزيد ---------- */
+const goRow = (v, color, icon, label, sub = '', val = '') => `<button type="button" class="set-row" data-go="${v}">${tile(color, icon)}<span class="lbl">${label}${sub ? `<small>${sub}</small>` : ''}</span>${val !== '' ? `<span class="val">${val}</span>` : ''}${chev()}</button>`;
+const act2Row = (a, color, icon, label, sub = '') => `<button type="button" class="set-row" data-act2="${a}">${tile(color, icon)}<span class="lbl">${label}${sub ? `<small>${sub}</small>` : ''}</span>${chev()}</button>`;
+function renderMore() {
+  const box = $('#moreBody'); if (!box) return; const r = role4(), inTab = isDesk() ? RAIL4[r] : TABS4[r], R = (v, ...a) => inTab.includes(v) ? '' : goRow(v, ...a), nq = openCheques().length;
+  const nums = R('analytics', 'blue', 'analytics', 'التحليلات', 'الإيرادات والمصروفات والربح') + R('statements', 'green', 'statements', 'القوائم المالية', 'الدخل والمركز والميزان') + R('ledger', 'teal', 'ledger', 'دفتر الأستاذ', 'حركة كل حساب') + R('compass', 'teal', 'compass', 'السيولة', 'رصيدك المتوقع الأيام الجاية') + R('tax', 'red', 'receipt', 'الضرايب', S.settings.taxRegime ? '' : 'اعرف ضريبتك المتوقعة');
+  const work = R('journal', 'blue', 'journal', 'الحركات') + `<button type="button" class="set-row" data-chqs>${tile('green', 'cheque')}<span class="lbl">الشيكات</span>${nq ? `<span class="val num">${dg(nq)}</span>` : ''}${chev()}</button>` + R('stock', 'orange', 'box', 'المخزون', '', S.items.length ? dg(S.items.length) + ' صنف' : '') + R('files', 'purple', 'folder4', 'الملفات', 'فواتير وخطابات وعقود وتقارير') + act2Row('dayOpen', 'indigo', 'moon', 'قفلة اليوم') + act2Row('cashCount', 'teal', 'cash', 'عدّ الدرج') + act2Row('bag', 'indigo', 'brief', 'شنطة المحاسب', 'كل الأرقام في ملف واحد');
+  const sys = R('prefs', 'gray', 'prefs', 'الإعدادات') + `<button type="button" class="set-row" data-bk4>${tile('teal', 'save')}<span class="lbl">نسخة احتياطية</span><span class="val">${S.lastBackup ? esc(fmtShort(ymd(new Date(S.lastBackup)))) : 'ولا مرة'}</span>${chev()}</button><button type="button" class="set-row" data-gd4>${tile('green', 'guide')}<span class="lbl">دليل الاستخدام</span>${chev()}</button>`;
+  box.innerHTML = `<button type="button" class="search s4-btn" data-act2="gsearch"><span data-ic="search"></span><span>دوّر في كل حاجة</span></button>${r === 'secretary' ? group('شغلك', work) + group('أرقام المحل', nums) : group('الأرقام', nums) + group('الشغل', work)}${group('دفتر', sys)}`;
+  fillIcons(box);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-bk4]')) backupDialog();
+  else if (e.target.closest('[data-gd4]')) { setView('prefs'); setStack = ['root', 'guide']; renderWork(); }
+});
+
+/* ---------- الملفات ---------- */
+function renderFiles() {
+  const box = $('#filesBody'); if (!box) return;
+  const g = new Map(); for (const d of S.docs) { const k = d.date.slice(0, 7); if (!g.has(k)) g.set(k, []); g.get(k).push(d); }
+  box.innerHTML = `<section class="h4-card"><h2>اعمل ملف</h2>${qdocHTML()}<div class="f4-more"><button type="button" class="btn" data-ws4="tpl">كل القوالب</button><button type="button" class="btn" data-ws4="tasks">${ic('wand')}اطلبه بالكلام</button></div></section>
+  ${S.docs.length ? [...g].map(([k, ds]) => `<div class="group"><div class="group-h">${esc(dfMonth.format(parseYmd(k + '-01')))}</div><div class="list">${ds.map(d => docCardHTML(d)).join('')}</div></div>`).join('') : '<p class="group-f" style="text-align:center">كل ملف تعمله بيتحفظ هنا، وتقدر تفتحه أو تبعته تاني في أي وقت.</p>'}`;
+  fillIcons(box);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-ws4]'); if (b) openWS(b.dataset.ws4); });
+const files4 = () => { if (['files', 'home'].includes(S.ui.wview)) renderWork(); };
+const _closeWS4 = closeWS; closeWS = function () { _closeWS4(); files4(); };
+const _renderLib4 = renderLib; renderLib = function () { _renderLib4(); files4(); };
+document.addEventListener('click', e => { if (e.target.closest('#wsBack')) setTimeout(files4, 0); });
+
+/* ---------- المحادثة: من غير بانرات، وهيدر بسيط ---------- */
+checkNudge = function () { nudgeHTML = ''; };
+renderChat = function () { msgsEl.innerHTML = (S.messages.length ? '' : welcomeHTML()) + S.messages.map(msgHTML).join(''); scrollChat(); paintAvatars(); fillIcons(msgsEl); };
+
+/* ---------- التحليلات: أرقام بس ---------- */
+renderAnalytics = function () { _renderAnalytics(); };
+
+/* ---------- نسخ يومية على الجهاز + تراجع عن المسح والاسترجاع ---------- */
+const canSnap = () => storageMode === 'idb';
+const snapList = () => canSnap() ? idbReq('readonly', st => st.get('snaps')).then(x => Array.isArray(x) ? x : []).catch(() => []) : Promise.resolve([]);
+async function takeSnap(why) {
+  if (!canSnap() || !S.entries.length) return;
+  try {
+    let L = await snapList(); const day = today(), k = why ? 'snap:' + why + ':' + Date.now() : 'snap:' + day; if (!why && L.some(x => x.k === k)) return;
+    const st8 = JSON.stringify({ ...S, settings: { ...S.settings, lock: null } }), rec_ = { k, at: Date.now(), n: S.entries.length, why: why || '' };
+    await idbReq('readwrite', st => st.put(st8, k)); L = [rec_, ...L];
+    const daily = L.filter(x => !x.why).slice(0, 7), pre = L.filter(x => x.why).slice(0, 3), keep = new Set([...daily, ...pre].map(x => x.k));
+    for (const x of L) if (!keep.has(x.k)) await idbReq('readwrite', st => st.delete(x.k));
+    await idbReq('readwrite', st => st.put(L.filter(x => keep.has(x.k)), 'snaps'));
+  } catch (e) { console.warn('snap', e); }
+}
+async function clearSnaps() { if (!canSnap()) return; try { for (const x of await snapList()) await idbReq('readwrite', st => st.delete(x.k)); await idbReq('readwrite', st => st.delete('snaps')); } catch (e) { /* ignore */ } }
+function putState(json, msg) {
+  const lock = S.settings.lock, o = typeof json === 'string' ? JSON.parse(json) : json;
+  S = hydrate(o); if (!S.settings.lock) S.settings.lock = lock || null; v2Init(); invalidate(); save(true); applyPrefs(); applyTheme(); buildNav(); syncNav(); renderChat(); refreshAll(); if (msg) toast(msg);
+}
+function offerUndo(before, msg) { toast(msg, { ms: 15000, action: { label: 'تراجع', fn: () => putState(before, 'رجّعت كل حاجة زي ما كانت') } }); }
+async function restoreSnap(k) {
+  const x = (await snapList()).find(s => s.k === k); if (!x) return;
+  confirmDialog('الرجوع لنسخة سابقة', `دفتر هيرجع لحالته ${fmtDate(ymd(new Date(x.at)))} (${dg(x.n)} قيد) بدل ${dg(S.entries.length)} قيد دلوقتي. تقدر تتراجع بعدها.`, 'ارجع لها', async () => {
+    const j = await idbReq('readonly', st => st.get(k)); if (!j) { toast('النسخة دي مش موجودة', { type: 'err' }); return; }
+    const before = JSON.stringify(S); await takeSnap('restore'); putState(j); offerUndo(before, `رجعنا لنسخة ${fmtShort(ymd(new Date(x.at)))}`);
+  });
+}
+let wiped4 = null;
+function afterWipe(before) { wiped4 = before; clearSnaps(); const f = $('#wn1 .wn-foot'); if (f && !$('#wnUndo')) { f.insertAdjacentHTML('beforeend', '<button type="button" class="btn ghost lg" id="wnUndo">رجّع البيانات اللي اتمسحت</button>'); $('#wnUndo').onclick = () => { putState(wiped4, 'بياناتك رجعت كلها'); wiped4 = null; $('#wnUndo').remove(); $('#onb').hidden = true; root.classList.add('onboarded'); setView('home', { force: true, instant: true }); }; } }
+const SNAP_WHY = { restore: 'قبل استرجاع نسخة', sample: 'قبل البيانات التجريبية' };
+async function fillSnaps() { const el = $('#snapList'); if (!el) return; const L = await snapList(); el.innerHTML = L.length ? L.map(x => `<button type="button" class="set-row" data-snap="${esc(x.k)}"><span class="lbl">${esc(dayWord(ymd(new Date(x.at))))}<small>${dg(x.n)} قيد${x.why ? ' · ' + (SNAP_WHY[x.why] || '') : ''}</small></span><span class="val">${esc(fmtTime(x.at))}</span>${chev()}</button>`).join('') : `<div class="set-row"><span class="lbl muted">${canSnap() ? 'أول نسخة هتتاخد لما يبقى عندك حركات' : 'المتصفح ده مش بيسمح بالنسخ اليومية'}</span></div>`; fillIcons(el); }
+
+/* ---------- الإعدادات: 6 أقسام ---------- */
+Object.assign(PAGE_T, { role: 'بتستخدم دفتر كـ', g_biz: 'نشاطي والفواتير', g_in: 'التسجيل والحسابات', g_ppl: 'الناس والمخزون والضرايب', g_look: 'الشكل', g_safe: 'التذكيرات والأمان', bookset: 'الناس والتذكير', compassset: 'السيولة', data: 'البيانات والنسخ' });
+const _rootPage4 = PAGES.root;
+PAGES.root = function () {
+  if (clean(S.ui.setQ || '')) return _rootPage4();
+  const st = S.settings;
+  return `<button type="button" class="profile" data-page="profile"><span class="avatar" data-avatar></span><span class="p-tx"><b>${esc(st.biz || 'نشاطي')}</b><small>${esc(st.owner || 'الاسم واللوجو')}</small></span>${chev()}</button>
+  <label class="search set-search"><span data-ic="search"></span><span class="sr">بحث في الإعدادات</span><input type="search" id="setQ" placeholder="دوّر في الإعدادات" value=""></label>
+  ${group('', navRow('role', 'blue', 'user', 'بتستخدم دفتر كـ', ROLES[role4()]))}
+  ${group('', navRow('g_biz', 'indigo', 'store', PAGE_T.g_biz) + navRow('g_in', 'green', 'edit', PAGE_T.g_in) + navRow('g_ppl', 'orange', 'users', PAGE_T.g_ppl) + navRow('g_look', 'purple', 'palette', PAGE_T.g_look) + navRow('g_safe', 'red', 'bell', PAGE_T.g_safe) + navRow('data', 'teal', 'database', PAGE_T.data, dg(S.entries.length) + ' قيد'))}
+  ${group('', navRow('guide', 'green', 'guide', 'دليل الاستخدام') + navRow('about', 'gray', 'info', 'حول دفتر', dg(APP_VERSION)) + `<button type="button" class="set-row" data-install hidden>${tile('blue', 'download')}<span class="lbl">ثبّت دفتر على جهازك</span>${chev()}</button>`)}`;
+};
+Object.assign(PAGES, {
+  role() { return group('', Object.entries(ROLES).map(([k, v]) => `<button type="button" class="set-row" role="radio" aria-checked="${role4() === k}" data-role4="${k}"><span class="lbl">${v}<small>${ROLE_SUB[k]}</small></span>${role4() === k ? ic('check', 'ok') : ''}</button>`).join(''), 'بيغيّر الشاشة الرئيسية والتبويبات وشكل كارت العملية بس. بياناتك وكل الشاشات زي ما هي.', 'noicons'); },
+  g_biz() { const st = S.settings; return group('', navRow('profile', 'blue', 'user', 'الاسم واللوجو والعملة') + navRow('store', 'indigo', 'store', 'العنوان والتليفون وإنستاباي') + navRow('invoiceset', 'orange', 'receipt', 'شكل الفواتير والملفات', st.paper === '80mm' ? 'حراري' : 'A4') + navRow('wallets', 'teal', 'wallet', 'حسابات الدفع', dg((st.wallets || []).length + 2))); },
+  g_in() { const st = S.settings; return group('', navRow('input', 'indigo', 'keyboard', 'الإدخال', st.confirmSave === false ? 'حفظ تلقائي' : 'بمراجعة') + navRow('journalset', 'gray', 'journal', 'القيود وقفل الفترات', st.lockBefore ? 'لحد ' + fmtShort(st.lockBefore) : '') + navRow('accounts', 'green', 'book', 'الحسابات') + navRow('rules', 'purple', 'spark', 'الكلمات اللي اتعلمتها', dg(S.rules.length))); },
+  g_ppl() { const st = S.settings; return group('', navRow('bookset', 'green', 'users', 'الناس والتذكير') + navRow('stockset', 'orange', 'box', 'المخزون', st.costMethod === 'fifo' ? 'FIFO' : st.costMethod ? 'متوسط' : '') + navRow('taxset', 'red', 'receipt', 'الضرايب', st.taxRegime === 'simplified' ? 'المبسط' : st.taxRegime === 'normal' ? 'العادي' : '') + navRow('compassset', 'teal', 'compass', 'السيولة')); },
+  g_look() { const st = S.settings; return group('', navRow('appearance', 'blue', 'palette', 'المظهر والخط', MODE_AR[st.theme] || 'تلقائي') + navRow('homeset', 'purple', 'home', 'أول شاشة وإخفاء الأرقام') + navRow('numbers', 'orange', 'hash', 'الأرقام والتاريخ', st.digits === 'arab' ? '١٢٣' : '123') + navRow('interaction', 'pink', 'hand', 'الاهتزاز والأصوات')); },
+  g_safe() { const st = S.settings; return group('', navRow('reminders', 'red', 'bell', 'التذكيرات') + navRow('security', 'gray', 'lock', 'القفل والخصوصية', st.lock && st.lock.hash ? 'شغال' : 'من غير قفل')); },
+  homeset() { return `${group('أول ما يفتح', [['auto', 'الرئيسية', 'اللي في الدرج واللي محتاج منك'], ['chat', 'المحادثة'], ['book', 'الناس']].map(([v, l, s]) => pickRow('startView', v, l, ['chat', 'book'].includes(S.settings.startView) ? S.settings.startView : 'auto', s || '')).join(''), '', 'noicons')}${group('', sw2('hideNums', 'gray', 'eye', 'إخفاء الأرقام', 'تتغبّش لحد ما تدوس عليها. مفيد لو حد جنبك'))}`; },
+});
+const _dataPage4 = PAGES.data;
+PAGES.data = function () { return _dataPage4().replace(/(<div class="group"><div class="group-h">Excel)/, `${group('نسخ يومية على الجهاز', '<div id="snapList"></div>', 'دفتر بياخد نسخة كل يوم لوحده ويسيب آخر 7. دي على نفس الجهاز، فخد نسخة احتياطية بره كمان عشان لو الجهاز ضاع.', 'noicons')}$1`); };
+const _renderPrefs4 = renderPrefs;
+renderPrefs = function () { _renderPrefs4(); if (setStack[setStack.length - 1] === 'data') fillSnaps(); };
+SET_INDEX.unshift(['role', 'بتستخدم دفتر كـ', 'صاحب الشغل محاسب سكرتارية دور']);
+for (const x of SET_INDEX) { if (x[0] === 'bookset') x[1] = 'الناس والتذكير'; if (x[0] === 'compassset') x[1] = 'السيولة'; if (x[0] === 'data') { x[1] = 'البيانات والنسخ'; x[2] += ' نسخ يومية رجوع'; } if (x[0] === 'homeset') x[1] = 'أول شاشة وإخفاء الأرقام'; }
+
+/* ---------- الضرايب: التسجيل في الفاتورة الإلكترونية ---------- */
+const _renderTax4 = renderTax;
+renderTax = function () { _renderTax4(); const box = $('#taxBody'); if (box && S.settings.taxRegime === 'simplified') { box.insertAdjacentHTML('beforeend', `<p class="group-f tax-note">${ic('info')} الاستفادة من النظام المبسط مربوطة بالتسجيل في منظومة الفاتورة أو الإيصال الإلكتروني. دفتر بيعمل فواتير للعميل، بس مش بيبعتها للمصلحة. اتأكد من وضعك مع محاسبك.</p>`); fillIcons(box); } };
+
+/* ---------- البداية والبيانات التجريبية ---------- */
+let onbRole = 'owner';
+document.addEventListener('click', e => { const b = e.target.closest('[data-orole]'); if (!b) return; onbRole = b.dataset.orole; $$('[data-orole]').forEach(x => x.setAttribute('aria-checked', String(x === b))); haptic('tick'); });
+finishOnb = function (sample) {
+  S.settings.role = onbRole; S.ui.wview = 'home'; S.ui.v4 = 1;
+  S.settings.biz = $('#oBiz').value.trim() || (sample ? 'محل النور للأدوات المنزلية' : 'نشاطي');
+  S.settings.owner = $('#oOwner').value.trim(); S.settings.cur = $('#oCur').value; S.settings.onboarded = true;
+  if (sample) loadSample(); else { save(true); renderChat(); refreshAll(); }
+  writePre(); paintAvatars(); buildNav();
+  const o = $('#onb'), done = () => { o.hidden = true; o.style.opacity = ''; o.style.transform = ''; o.style.transition = ''; };
+  if (motionOK()) { o.style.transition = 'opacity .32s ease, transform .4s cubic-bezier(.22,1,.36,1)'; o.style.opacity = '0'; o.style.transform = 'translateY(24px)'; setTimeout(done, 340); } else done();
+  try { navigator.storage?.persist?.(); } catch (e) { /* ignore */ }
+  haptic('success'); setView('home', { force: true, instant: true });
+};
+const _loadSample4 = loadSample;
+loadSample = function () {
+  _loadSample4(); const td = today();
+  const am = S.entries.find(e => /الأمل/.test(e.party || e.description) && e.lines.some(l => l.account === AR && l.debit)); if (am && am.date <= addDays(td, -9)) am.due = addDays(td, -9);
+  const cd = addDays(td, -12), sale = normalize({ date: cd, description: 'بيع بضاعة بشيك - محمد عبد الله', party: 'محمد عبد الله', kind: 'chqin', due: addDays(td, 1), source: 'sample', explanation: 'شيك مؤجل، هيدخل البنك لما يتحصّل.', lines: [{ account: NRV, debit: 20000, credit: 0 }, { account: SALES, debit: 0, credit: 20000 }, { account: COGS, debit: 13800, credit: 0 }, { account: INV, debit: 0, credit: 13800 }] });
+  postEntry(sale); sale.createdAt = parseYmd(cd).getTime() + 10 * 3600e3;
+  invalidate(); save(true); refreshAll();
+};
+const _afterBoot4 = afterBoot;
+afterBoot = function () {
+  _afterBoot4();
+  if (isDesk() && S.ui.chatOpen) app.classList.add('chat-open');
+  navStack = trail4(curView); syncNav();
+  $('#askMic').hidden = $('#micBtn').hidden;
+  setTimeout(() => takeSnap(), 2500);
+};
+
+/* ---------- الجديد والدليل ---------- */
+const CHANGE4 = `<div><h3>الإصدار 4.0.0 · أنظف وأبسط</h3><ul>
+  <li><b>شاشة رئيسية جديدة:</b> اللي في الدرج، واللي محتاج منك النهارده: شيك هيستحق، زبون متأخر، إيجار ميعاده جه. كل واحدة بزرار.</li>
+  <li><b>اختار دورك:</b> صاحب الشغل، أو محاسب، أو سكرتارية، والشاشات بتتظبط عليك.</li>
+  <li><b>كارت أصغر:</b> المبلغ والفلوس راحت فين وزرار «حفظ». المدين والدائن موجودين لما تحب تشوفهم.</li>
+  <li><b>الحركات سطر سطر:</b> تدوس على الحركة تتفتح.</li>
+  <li><b>الشيكات بميعادها:</b> «خدت شيك من محمد بـ 20000 يستحق 15 يناير» مش هيدخل البنك غير لما تقول حصّلته. و«الشيك بتاع محمد اترفض» بترجّعه دين عليه.</li>
+  <li><b>اطلب الملف بالكلام:</b> «اعملي فاتورة لمحمد بـ 3500» أو «اكتبلي خطاب لشركة النور».</li>
+  <li><b>الدولار:</b> «بعت بـ 100 دولار سعر الدولار 50» بتتحسب 5,000، ولو ما قلتش السعر هسألك.</li>
+  <li><b>أمان أكتر:</b> نسخة يومية على الجهاز، وزرار «تراجع» بعد الاسترجاع والمسح.</li>
+  <li>على الكمبيوتر: عمود شغل عريض، والمحادثة بتفتح على الجنب.</li></ul></div>`;
+const _changelog4 = changelogSheet;
+changelogSheet = function () { _changelog4(); const c = $('.changelog', dlg); if (c) c.insertAdjacentHTML('afterbegin', CHANGE4); };
+/* V4-END */
+
+
+window.__daftar = { refresh: () => { invalidate(); refreshAll(); }, needsModel, openCheques, snapList, opInfo, splitSegments, numify, prep, expHit, parseLocal, parseRules: (t, c) => _pl3(t, c), brainLoad, brainPredict, brainSpell, answerQ, followUp, get BRAIN() { return BRAIN; }, normalize, readInvoice, invoiceSentence, deriveKeyword, get S() { return S; }, today, addDays, send: t => send(t) };
 boot();
 })();
 </script>
