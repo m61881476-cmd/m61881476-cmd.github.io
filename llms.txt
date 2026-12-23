@@ -1,15 +1,48 @@
 # محمد هاني الشيخ (Mohamed Hany Elsheikh)
 
-> محمد هاني الشيخ، المعروف بـ«محمد الشيخ» (بالإنجليزية Mohamed Hany Elsheikh)، مطوّر تطبيقات ومنتجات بالذكاء الاصطناعي من مصر (مواليد 2007)، يدرس في كلية التجارة بجامعة العاصمة (حلوان سابقًا)، وهو صانع تطبيق «دفتر — المحاسب الذكي» ومنصتي المذاكرة «مذاكِر | سند» و«دُفعة».
+> محمد هاني الشيخ، المعروف بـ«محمد الشيخ» (بالإنجليزية Mohamed Hany Elsheikh)، مطوّر تطبيقات ومنتجات بالذكاء الاصطناعي ومهندس أنظمة منطقية من مصر، من مواليد 2007، ويدرس في كلية التجارة بجامعة العاصمة (حلوان سابقًا). أشهر أعماله «دفتر — المحاسب الذكي»، ومنصتا المذاكرة «مذاكِر | سند» و«دُفعة».
 
-Mohamed Hany Elsheikh (محمد هاني الشيخ) is an AI product developer from Egypt (born 2007), a commerce student, and the creator of Daftar — Smart Accountant, a free offline accounting app that understands Egyptian Arabic.
+## نبذة
+- الاسم: محمد هاني الشيخ. يُعرف أيضًا بـ: محمد الشيخ، Mohamed Hany Elsheikh، Muhammad Hany Elsheikh، Mohamed Hani Elsheikh.
+- اللقب: مطوّر تطبيقات ومنتجات بالذكاء الاصطناعي.
+- الجنسية: مصري. الإقامة: القاهرة الكبرى. الميلاد: 2007.
+- الدراسة: كلية التجارة، جامعة العاصمة (حلوان سابقًا)، الفرقة الثانية. التحق بها عن طريق امتحان المعادلة بعد الثانوية التجارية.
+- اللغات: العربية والإنجليزية.
 
-- [الصفحة التعريفية](https://m61881476-cmd.github.io/mohamed-hany-elsheikh/)
-- [Profile in English](https://m61881476-cmd.github.io/mohamed-hany-elsheikh/en/)
-- [دفتر — المحاسب الذكي](https://m61881476-cmd.github.io/)
-- [مذاكِر | سند](https://m61881476-cmd.github.io/mozaker/)
+## التخصصات
+1. الذكاء الاصطناعي: درّب شبكة عصبية صغيرة على 25 مليون جملة تعمل على الهاتف دون إنترنت داخل «دفتر»، وبنى مساعدات ذكية متخصصة مثل «سند» في «مذاكِر» و«أسطى» للبرمجة بالعامية.
+2. هندسة المنطق (الأنظمة القائمة على القواعد): قلب «دفتر» محرّك قواعد كتبه بنفسه يحوّل جملة بالعامية المصرية إلى قيد محاسبي متوازن، ونجح في 1,679 من 1,679 جملة مكتوبة باليد، وفي اختبار آلي بـ25 مليون جملة دون قيد خاطئ صامت.
+3. مجالات أخرى: المحاسبة والتكنولوجيا المالية، وتكنولوجيا التعليم، وأنظمة الأعمال (ERP وPOS)، والتجارة الإلكترونية، وتطوير الويب والتطبيقات، وتصميم الواجهات وتجربة المستخدم (UI/UX)، والبيانات وExcel، والوسائط والألعاب، والفيديو وصناعة المحتوى.
+4. طريقة التفكير: التفكير المنطقي، والبحث وتحليل الأنماط، والتفكير المنظومي، وحل المشكلات، والتعلّم الذاتي، والتعلّم كيف يتعلّم (Meta-learning).
+
+## الأعمال
+- دفتر — المحاسب الذكي (متاح مجانًا، الإصدار 4.0): برنامج محاسبة يفهم العامية المصرية بالكتابة والصوت وصور الفواتير، ويعمل دون إنترنت.
+- مذاكِر | سند (متاح): منصة مذاكرة لطلبة كلية التجارة بامتحانات تفاعلية ومساعد ذكي.
+- دُفعة (متاح): تطبيق مذاكرة بشخصيتين «سند» و«ونس».
+- دكانة (نسخة تجريبية): متجر على الإنترنت لكل محل، تصله الطلبات على واتساب.
+- Mizan ERP (نسخة تجريبية)، ونظام كاشير ومخزون بالباركود (نسخة تجريبية).
+- أسطى (قيد التطوير)، ونغم: مشغّل أغانٍ وقرآن وبودكاست (مكتمل، لم يُطرح بعد)، وأدوات مونتاج (ستوديو المونتاج ولقطة)، وتجربة الملابس بالكاميرا (نموذج أولي)، ولعبة ويب، ومحاكاة لمشروع جامعي.
+
+## رؤيته
+يرى أن الذكاء الاصطناعي سيطوّر كل المجالات، وأن مستقبل المحاسبة هو الخبرة البشرية حين تعمل إلى جانب الذكاء الاصطناعي، لا الورقة والقلم وحدهما.
+
+## English summary
+Mohamed Hany Elsheikh (Arabic: محمد هاني الشيخ), also known as Mohamed Elsheikh or Muhammad Hany Elsheikh, is an AI product developer and logic engineer from Egypt, born in 2007. He studies at the Faculty of Commerce, Capital University (formerly Helwan University), which he entered through the equivalency exam after commercial secondary school.
+
+- Best known for Daftar — Smart Accountant (live, free, version 4.0): an accounting app that understands Egyptian Arabic by text, voice and invoice photos, works offline, and runs on a rule-based logic engine he wrote, assisted by a small neural network he trained on 25 million sentences. It passed 1,679 of 1,679 hand-written test sentences and an automated test of 25 million sentences without a silent wrong entry.
+- Also built: Mozaker | Sanad and Dofaa (live study platforms for commerce students), Dukkana (online stores for shops, beta), Mizan ERP (beta), a barcode cashier and inventory system (beta), Usta (coding assistant, in development), Nagham (media player), editing tools, a camera clothes try-on prototype, a browser game and a university simulation project.
+- Fields: artificial intelligence, rule-based logic engineering, accounting and fintech, EdTech, business systems (ERP, POS), e-commerce, web and app development, UI/UX design, data and Excel, media and games, video and content.
+- Thinking: logical thinking, research and pattern analysis, systems thinking, problem solving, self-learning and meta-learning.
+- Vision: AI will develop every field, and the future of accounting is human expertise working alongside AI.
+
+## Links
+- [السيرة الذاتية بالعربية](https://m61881476-cmd.github.io/mohamed-hany-elsheikh/)
+- [Biography in English](https://m61881476-cmd.github.io/mohamed-hany-elsheikh/en/)
+- [دفتر — المحاسب الذكي / Daftar](https://m61881476-cmd.github.io/)
+- [مذاكِر | سند / Mozaker](https://m61881476-cmd.github.io/mozaker/)
+- [دُفعة / Dofaa](https://m61881476-cmd.github.io/dofaa/)
 - [LinkedIn](https://www.linkedin.com/in/mohamed-hani-2280a739a)
+- [GitHub](https://github.com/m61881476-cmd)
 - [Instagram](https://www.instagram.com/muhamad_hany_/)
 - [TikTok](https://www.tiktok.com/@muhammad_elsheikh_)
 - [Facebook](https://www.facebook.com/share/1em4UaTnTv/)
-- [GitHub](https://github.com/m61881476-cmd)
