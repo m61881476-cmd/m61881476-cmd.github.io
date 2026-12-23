@@ -150,3 +150,19 @@ html[lang="ar"] .quote{letter-spacing:0;line-height:1.6}
  .band{padding:56px 0}
  .card,.field,.work,.step{padding:22px}
 }
+
+/* قسم هندسة المنطق: نفس تخطيط قسم الذكاء الاصطناعي لكن بكروت فاتحة */
+.ai.lg .card{background:var(--card);border:0;box-shadow:var(--shadow)}
+.ai.lg .lead{background:linear-gradient(160deg,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card) 60%)}
+.ai.lg .lead p{color:var(--mut)}
+.ai.lg .pts li{background:var(--card);border:0;box-shadow:var(--shadow);color:var(--ink)}
+.ai.lg .pts b{color:var(--ink)}
+.ai.lg .chips li{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+
+/* المهارات */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skills .field p{margin-bottom:4px}
+.skills .chips{margin-top:12px;gap:6px}
+.skills .chips li{font-size:13.5px;padding:3px 11px;background:var(--card2);border-color:transparent}
+@media (max-width:980px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.skills{grid-template-columns:1fr}}
