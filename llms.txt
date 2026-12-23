@@ -1,8 +1,8 @@
 # محمد هاني الشيخ (Mohamed Hany Elsheikh)
 
-> محمد هاني الشيخ، المعروف بـ«محمد الشيخ» (بالإنجليزية Mohamed Hany Elsheikh)، مطوّر برمجيات ومونتير مصري (مواليد 2007)، يدرس في كلية التجارة بجامعة العاصمة (حلوان سابقًا)، وهو صانع تطبيق «دفتر — المحاسب الذكي» ومنصة «مذاكِر | سند» التعليمية وتطبيق «دُفعة».
+> محمد هاني الشيخ، المعروف بـ«محمد الشيخ» (بالإنجليزية Mohamed Hany Elsheikh)، مطوّر تطبيقات ومنتجات بالذكاء الاصطناعي من مصر (مواليد 2007)، يدرس في كلية التجارة بجامعة العاصمة (حلوان سابقًا)، وهو صانع تطبيق «دفتر — المحاسب الذكي» ومنصتي المذاكرة «مذاكِر | سند» و«دُفعة».
 
-Mohamed Hany Elsheikh (محمد هاني الشيخ) is an Egyptian software developer and video editor (born 2007), a commerce student, and the creator of Daftar — Smart Accountant, a free offline accounting app that understands Egyptian Arabic.
+Mohamed Hany Elsheikh (محمد هاني الشيخ) is an AI product developer from Egypt (born 2007), a commerce student, and the creator of Daftar — Smart Accountant, a free offline accounting app that understands Egyptian Arabic.
 
 - [الصفحة التعريفية](https://m61881476-cmd.github.io/mohamed-hany-elsheikh/)
 - [Profile in English](https://m61881476-cmd.github.io/mohamed-hany-elsheikh/en/)
