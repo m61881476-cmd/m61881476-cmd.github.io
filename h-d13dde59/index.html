@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>♥</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Aref+Ruqaa:wght@400;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Aref+Ruqaa:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{font-family:Cairo,system-ui,sans-serif;background:linear-gradient(160deg,#fff1f2,#fde7e9 45%,#fbe3d6);color:#3b2a2a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
@@ -54,7 +54,7 @@ button:disabled{opacity:.6}
   <p class="foot">♥</p>
 </div>
 <script>
-const C={"v":"my8rkhjf","iv":"ag4WI34FN_8evEMK","it":600000,"s":"WatEMb5-e4nLINcmwsCTIA","wi":"vm4mjjpkLiiz7_9P","w":"GlkRjD6BPBBwb3zhhQvynnEh0c0RpuBP-QpMJ8_XToSTtFI0bDZfftvLtw3UdwdUOCt0co2fvqqZ6-M4Wb-QLMeB1gS8DFqpP5g1f4MyaRU"};
+const C={"v":"my8rkhjf","iv":"ag4WI34FN_8evEMK","it":20000,"s":"LhPjI3KchQzW-ywFwKpxqA","wi":"BFz2L55K_xFh-kGJ","w":"rYqu6wsXY8SRMMSqVeSBG3tngWZPUHsi2TDuAFI7fMm8Tk8vr1AgYCURKg4-GEk7btBdqAn0W7laROUBC7pLezDJ65OMLZ-b1rZfAQEgyKM"};
 const AR="٠١٢٣٤٥٦٧٨٩";
 const norm=v=>v.trim().toLowerCase().replace(/[٠-٩]/g,d=>String(AR.indexOf(d))).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\-.\\/_]+/g,"");
 const ub=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
@@ -73,19 +73,21 @@ if(!key){$("s1").classList.add("hide");$("nokey").classList.remove("hide")}
 const payloadP=fetch("payload.bin?v="+C.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 payloadP.catch(()=>{});
 
-$("s1").onsubmit=async e=>{
-  e.preventDefault();$("e1").textContent="";$("b1").disabled=true;$("b1").textContent="بفتحلك… ♥";
-  const fail=t=>{$("e1").textContent=t;$("b1").disabled=false;$("b1").textContent="افتحي قلبي"};
-  let k;
-  try{k=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.wi)},await aes(await kdf(key+"|one|"+norm($("s").value),ub(C.s),C.it)),ub(C.w)))}
-  catch(x){return fail("كلمة السر غلط… جربي تاني ♥")}
+const tryWord=async v=>{try{return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.wi)},await aes(await kdf(key+"|one|"+norm(v),ub(C.s),C.it)),ub(C.w)))}catch(x){return null}};
+let opening=false,tries=0;
+$("s").addEventListener("input",async()=>{const v=$("s").value,n=++tries;if(opening||norm(v).length<8)return;const k=await tryWord(v);if(k&&n===tries&&!opening)go(k)});
+$("s1").onsubmit=async e=>{e.preventDefault();if(opening)return;$("b1").disabled=true;$("b1").textContent="بفتحلك… ♥";const k=await tryWord($("s").value);
+  if(k)return go(k);$("e1").textContent="كلمة السر غلط… جربي تاني ♥";$("b1").disabled=false;$("b1").textContent="افتحي قلبي"};
+async function go(k){
+  opening=true;$("e1").textContent="";$("b1").disabled=true;$("b1").textContent="بفتحلك… ♥";$("s").blur();
+  const fail=t=>{opening=false;$("e1").textContent=t;$("b1").disabled=false;$("b1").textContent="افتحي قلبي"};
   let html;const b=k.slice(0,32),cb=k.slice(32);
   try{html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},await aes(b),await payloadP))}
   catch(x){return fail("النت ضعيف… افتحي الصفحة تاني ♥")}
   try{sessionStorage.setItem("ck",hex(cb));
     if($("rm").checked){localStorage.setItem("rk",hex(b));localStorage.setItem("ck2",hex(cb))}else{localStorage.removeItem("rk");localStorage.removeItem("ck2")}}catch(x){}
   document.open();document.write(html);document.close();
-};
+}
 // remembered on this phone: open straight away (like WhatsApp)
 (async()=>{
   let rk=null;try{rk=localStorage.getItem("rk")}catch(e){}
