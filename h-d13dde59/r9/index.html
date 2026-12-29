@@ -30,20 +30,21 @@ button:disabled{opacity:.6}.err{min-height:22px;color:#ff8fb8;font-size:14px;mar
     <form id="s"><input id="c" autocomplete="off" placeholder="الكود السري"><p class="err" id="e"></p><button id="b">افتحي</button></form>
   </div>
   <div id="w" class="hide"><h1>بتفتحلك… ♥</h1></div>
-  <div id="nk" class="hide"><h1>الرابط ناقص 🙈</h1><p>افتحي البرنامج بتاعنا الأول، وبعدين اكتبي الكود السري جواه.</p></div>
+  <div id="nk" class="hide"><h1>من جوه البرنامج بس 🙈</h1><p>افتحي البرنامج بتاعنا، واكتبي الكود السري في خانة الرسايل ♥</p></div>
 </div>
 <script>
-const C={"v":"my8qsi9l","s":"UgeUV2oLdc8CIcrtqlSkdw","iv":"Dp2474p7L0RuR4UZ","i":250000};
+const C={"v":"my8rkhjf","s":"ETArSwsqtlAztLgXnLjJRg","iv":"-Lal7tsp6cg0G_Og","i":250000};
 const AR="٠١٢٣٤٥٦٧٨٩";
 const norm=v=>v.trim().toLowerCase().replace(/[٠-٩]/g,d=>String(AR.indexOf(d))).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\-.\\/_]+/g,"");
 const ub=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
 const te=new TextEncoder(),$=id=>document.getElementById(id);
-let key=null;const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
-if(m){key=m[1];try{localStorage.setItem("lk",key)}catch(e){}}else{try{key=localStorage.getItem("lk")}catch(e){}}
-history.replaceState(null,"",location.pathname);
+let key=null,hc=null;const m=location.hash.match(/r=([A-Za-z0-9_-]+)/),mc=location.hash.match(/c=([^&]+)/);
+if(mc){try{hc=decodeURIComponent(mc[1])}catch(e){}}
+if(m){key=m[1];try{localStorage.setItem("rs",key)}catch(e){}}else{try{key=localStorage.getItem("rs")}catch(e){}}
+try{history.replaceState(null,"",location.pathname)}catch(e){}
 const payP=fetch("p.bin?v="+C.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});payP.catch(()=>{});
 async function open(code){
-  const k=await crypto.subtle.importKey("raw",te.encode(key+"|rose|"+norm(code)),"PBKDF2",false,["deriveBits"]);
+  const k=await crypto.subtle.importKey("raw",te.encode(key+"|rose2|"+norm(code)),"PBKDF2",false,["deriveBits"]);
   const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:ub(C.s),iterations:C.i},k,256);
   const ak=await crypto.subtle.importKey("raw",bits,"AES-GCM",false,["decrypt"]);
   const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},ak,await payP));
@@ -51,7 +52,7 @@ async function open(code){
 }
 if(!key){$("f").classList.add("hide");$("nk").classList.remove("hide")}
 else{
-  let rc=null;try{rc=sessionStorage.getItem("rc");sessionStorage.removeItem("rc")}catch(e){}
+  let rc=hc;try{rc=rc||sessionStorage.getItem("rc");sessionStorage.removeItem("rc")}catch(e){}
   if(rc){$("f").classList.add("hide");$("w").classList.remove("hide");open(rc).catch(()=>{$("w").classList.add("hide");$("f").classList.remove("hide")})}
 }
 $("s").onsubmit=async e=>{e.preventDefault();$("e").textContent="";$("b").disabled=true;$("b").textContent="ثانية… ♥";
