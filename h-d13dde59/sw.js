@@ -1,4 +1,4 @@
-const CACHE="love-my8tnq0f";
+const CACHE="love-my9bkyda";
 const FILES=["./","index.html","payload.bin?v=my8rkhjf","manifest.webmanifest","icon-192.png","icon-512.png","icon-180.png","r9/","r9/index.html","r9/p.bin?v=my8tnq0f"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
