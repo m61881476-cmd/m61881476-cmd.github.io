@@ -41,20 +41,11 @@ button:disabled{opacity:.6}
   <form id="s1">
     <h1>ليكي… وبس</h1>
     <p class="sub">الباب ده مبيتفتحش غير لواحدة… أثبتيلي إنك انتي.</p>
-    <label>تاريخ ميلادك</label>
-    <input id="d" inputmode="numeric" placeholder="مثال: 01/01/2000" autocomplete="off">
     <label>كلمة السر بتاعتنا</label>
     <input id="s" placeholder="بالعربي… الكلمة اللي بتقوليهالي ♥" autocomplete="off">
+    <label class="rem"><input type="checkbox" id="rm" checked> افتكريني على الموبايل ده</label>
     <p class="err" id="e1"></p>
     <button id="b1">افتحي قلبي</button>
-  </form>
-  <form id="s2" class="hide">
-    <h1>برافو ♥</h1>
-    <p class="sub">فاضل باب أخير… اكتبي كلمة المرور</p>
-    <input id="l" dir="ltr" placeholder="Password…" autocomplete="off" style="text-align:center">
-    <label class="rem"><input type="checkbox" id="rm" checked> افتكريني على الموبايل ده</label>
-    <p class="err" id="e2"></p>
-    <button id="b2">افتحي ♥</button>
   </form>
   <div id="nokey" class="hide">
     <h1>الرابط ناقص 🙈</h1>
@@ -63,7 +54,7 @@ button:disabled{opacity:.6}
   <p class="foot">♥</p>
 </div>
 <script>
-const C={"v":"my8rkhjf","ia":300000,"ib":300000,"sa":"mjkcuegkt2Jx0BdDbXHoRg","sb":"GBSHmG8hOYbYQgmCAcaRsQ","ci":"oj9E2Ii_FPCHm0hM","c":"94iUDusax8RlZkx94jQKSZMwV1GG","iv":"ag4WI34FN_8evEMK"};
+const C={"v":"my8rkhjf","iv":"ag4WI34FN_8evEMK","it":600000,"s":"WatEMb5-e4nLINcmwsCTIA","wi":"vm4mjjpkLiiz7_9P","w":"GlkRjD6BPBBwb3zhhQvynnEh0c0RpuBP-QpMJ8_XToSTtFI0bDZfftvLtw3UdwdUOCt0co2fvqqZ6-M4Wb-QLMeB1gS8DFqpP5g1f4MyaRU"};
 const AR="٠١٢٣٤٥٦٧٨٩";
 const norm=v=>v.trim().toLowerCase().replace(/[٠-٩]/g,d=>String(AR.indexOf(d))).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\-.\\/_]+/g,"");
 const ub=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
@@ -79,28 +70,19 @@ if(m){key=m[1];try{localStorage.setItem("lk",key)}catch(e){}}
 else{try{key=localStorage.getItem("lk")}catch(e){}}
 if(!key){$("s1").classList.add("hide");$("nokey").classList.remove("hide")}
 
-let bitsA=null;
 const payloadP=fetch("payload.bin?v="+C.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});
 payloadP.catch(()=>{});
 
 $("s1").onsubmit=async e=>{
-  e.preventDefault();$("e1").textContent="";$("b1").disabled=true;$("b1").textContent="ثانية واحدة… ♥";
-  try{
-    const b=await kdf(key+"|"+norm($("d").value)+"|"+norm($("s").value),ub(C.sa),C.ia);
-    await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.ci)},await aes(b),ub(C.c));
-    bitsA=b;$("s1").classList.add("hide");$("s2").classList.remove("hide");$("l").focus();
-  }catch(x){$("e1").textContent="تاريخ الميلاد أو كلمة السر غلط… جربي تاني ♥"}
-  $("b1").disabled=false;$("b1").textContent="افتحي قلبي";
-};
-$("s2").onsubmit=async e=>{
-  e.preventDefault();$("e2").textContent="";$("b2").disabled=true;$("b2").textContent="بفتحلك… ♥";
-  let html,b;
-  try{
-    b=await kdf(hex(bitsA)+"|"+norm($("l").value),ub(C.sb),C.ib);
-    const data=await payloadP;
-    html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},await aes(b),data));
-  }catch(x){$("e2").textContent="دي مش كلمة المرور 😂 ٣ كلمات بالإنجليزي وبتقوليهالي كتير ♥";$("b2").disabled=false;$("b2").textContent="افتحي ♥";return}
-  try{const cb=await kdf(key+"|"+norm($("d").value)+"|"+norm($("s").value)+"|"+norm($("l").value),te.encode("fatima-chat-v1"),150000);sessionStorage.setItem("ck",hex(cb));
+  e.preventDefault();$("e1").textContent="";$("b1").disabled=true;$("b1").textContent="بفتحلك… ♥";
+  const fail=t=>{$("e1").textContent=t;$("b1").disabled=false;$("b1").textContent="افتحي قلبي"};
+  let k;
+  try{k=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.wi)},await aes(await kdf(key+"|one|"+norm($("s").value),ub(C.s),C.it)),ub(C.w)))}
+  catch(x){return fail("كلمة السر غلط… جربي تاني ♥")}
+  let html;const b=k.slice(0,32),cb=k.slice(32);
+  try{html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},await aes(b),await payloadP))}
+  catch(x){return fail("النت ضعيف… افتحي الصفحة تاني ♥")}
+  try{sessionStorage.setItem("ck",hex(cb));
     if($("rm").checked){localStorage.setItem("rk",hex(b));localStorage.setItem("ck2",hex(cb))}else{localStorage.removeItem("rk");localStorage.removeItem("ck2")}}catch(x){}
   document.open();document.write(html);document.close();
 };
