@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06010a">
+<title>🌹</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% 40%,#3a0622,#06010a 70%);color:#ffe3ee;display:flex;align-items:center;justify-content:center;padding:22px;min-height:100vh}
+.card{width:100%;max-width:380px;text-align:center}
+.r{font-size:64px;filter:drop-shadow(0 0 22px rgba(255,60,140,.8));animation:b 2.4s ease-in-out infinite}
+@keyframes b{50%{transform:scale(1.08)}}
+h1{font-size:24px;margin:10px 0 6px;color:#fff}
+p{color:#ffb3cf;font-size:14px;margin:0 0 22px;line-height:1.7}
+input{width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,150,190,.3);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:18px;text-align:center;outline:none;margin-bottom:12px}
+input:focus{border-color:#ff5fa2;box-shadow:0 0 0 3px rgba(255,80,150,.2)}
+button{width:100%;padding:14px;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:16px;color:#fff;background:linear-gradient(90deg,#d6246e,#ff7aa8);box-shadow:0 10px 30px -10px rgba(255,60,140,.7)}
+button:disabled{opacity:.6}.err{min-height:22px;color:#ff8fb8;font-size:14px;margin:0 0 8px}.hide{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="r">🌹</div>
+  <div id="f">
+    <h1>في حاجة مستنياكي…</h1>
+    <p>دي مبتتفتحش غير بالكود السري ♥</p>
+    <form id="s"><input id="c" autocomplete="off" placeholder="الكود السري"><p class="err" id="e"></p><button id="b">افتحي</button></form>
+  </div>
+  <div id="w" class="hide"><h1>بتفتحلك… ♥</h1></div>
+  <div id="nk" class="hide"><h1>الرابط ناقص 🙈</h1><p>افتحي البرنامج بتاعنا الأول، وبعدين اكتبي الكود السري جواه.</p></div>
+</div>
+<script>
+const C={"v":"my8qsi9l","s":"UgeUV2oLdc8CIcrtqlSkdw","iv":"Dp2474p7L0RuR4UZ","i":250000};
+const AR="٠١٢٣٤٥٦٧٨٩";
+const norm=v=>v.trim().toLowerCase().replace(/[٠-٩]/g,d=>String(AR.indexOf(d))).replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[\s\-.\\/_]+/g,"");
+const ub=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");const b=atob(s+"===".slice((s.length+3)%4));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const te=new TextEncoder(),$=id=>document.getElementById(id);
+let key=null;const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+if(m){key=m[1];try{localStorage.setItem("lk",key)}catch(e){}}else{try{key=localStorage.getItem("lk")}catch(e){}}
+history.replaceState(null,"",location.pathname);
+const payP=fetch("p.bin?v="+C.v).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});payP.catch(()=>{});
+async function open(code){
+  const k=await crypto.subtle.importKey("raw",te.encode(key+"|rose|"+norm(code)),"PBKDF2",false,["deriveBits"]);
+  const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:ub(C.s),iterations:C.i},k,256);
+  const ak=await crypto.subtle.importKey("raw",bits,"AES-GCM",false,["decrypt"]);
+  const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(C.iv)},ak,await payP));
+  document.open();document.write(html);document.close();
+}
+if(!key){$("f").classList.add("hide");$("nk").classList.remove("hide")}
+else{
+  let rc=null;try{rc=sessionStorage.getItem("rc");sessionStorage.removeItem("rc")}catch(e){}
+  if(rc){$("f").classList.add("hide");$("w").classList.remove("hide");open(rc).catch(()=>{$("w").classList.add("hide");$("f").classList.remove("hide")})}
+}
+$("s").onsubmit=async e=>{e.preventDefault();$("e").textContent="";$("b").disabled=true;$("b").textContent="ثانية… ♥";
+  try{await open($("c").value)}catch(x){$("e").textContent="مش ده الكود 🙈 جربي تاني";$("b").disabled=false;$("b").textContent="افتحي"}};
+</script>
+</body>
+</html>
